@@ -1,0 +1,29 @@
+{
+  "description": "House rules: inject at session start; check written deliverables for AI glyphs",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/HOUSE-RULES.md\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/check_written.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

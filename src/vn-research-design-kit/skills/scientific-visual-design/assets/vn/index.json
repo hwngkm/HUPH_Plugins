@@ -1,0 +1,185 @@
+{
+ "license": "Original artwork drawn for this kit; free to use and modify (CC0 1.0).",
+ "style": "flat, faceless, house palette plus earth tones",
+ "assets": [
+  {
+   "id": "nguoi-phu-nu",
+   "title": "Phụ nữ trung niên",
+   "desc": "Phụ nữ người Việt, tóc đen búi, áo cánh cài khuy, quần dài, dép, không vẽ mặt",
+   "tags": [
+    "people",
+    "woman",
+    "adult",
+    "household"
+   ],
+   "w": 160,
+   "h": 320
+  },
+  {
+   "id": "nguoi-dan-ong",
+   "title": "Nam giới trưởng thành",
+   "desc": "Nam giới người Việt, tóc đen ngắn, áo polo, quần dài, dép, không vẽ mặt",
+   "tags": [
+    "people",
+    "man",
+    "adult",
+    "household"
+   ],
+   "w": 160,
+   "h": 320
+  },
+  {
+   "id": "nguoi-cao-tuoi",
+   "title": "Người cao tuổi",
+   "desc": "Người cao tuổi người Việt, tóc bạc, áo cánh, quần dài, dép, không vẽ mặt",
+   "tags": [
+    "people",
+    "older adult",
+    "household"
+   ],
+   "w": 160,
+   "h": 320
+  },
+  {
+   "id": "tre-em",
+   "title": "Trẻ em",
+   "desc": "Trẻ em người Việt, tóc đen, áo phông, quần soóc tối màu, không vẽ mặt",
+   "tags": [
+    "people",
+    "child",
+    "household"
+   ],
+   "w": 160,
+   "h": 320
+  },
+  {
+   "id": "can-bo-y-te",
+   "title": "Cán bộ y tế phường",
+   "desc": "Nữ cán bộ y tế người Việt, tóc đen dài, áo blouse trắng, khẩu trang, không vẽ mặt",
+   "tags": [
+    "people",
+    "health worker",
+    "adult"
+   ],
+   "w": 160,
+   "h": 320
+  },
+  {
+   "id": "chum-vai",
+   "title": "Chum, vại chứa nước",
+   "desc": "Chum sành mở nắp chứa nước sinh hoạt, ổ bọ gậy thường gặp",
+   "tags": [
+    "breeding site",
+    "container",
+    "water storage",
+    "Bac Bo"
+   ],
+   "w": 200,
+   "h": 200
+  },
+  {
+   "id": "be-nuoc",
+   "title": "Bể nước xây",
+   "desc": "Bể xây chứa nước sinh hoạt không đậy nắp, có vòi cấp nước",
+   "tags": [
+    "breeding site",
+    "container",
+    "water storage"
+   ],
+   "w": 200,
+   "h": 200
+  },
+  {
+   "id": "lo-hoa",
+   "title": "Lọ hoa, bình bông",
+   "desc": "Lọ hoa trong nhà hoặc trên bàn thờ, nước thay không thường xuyên",
+   "tags": [
+    "breeding site",
+    "indoor",
+    "altar",
+    "container"
+   ],
+   "w": 200,
+   "h": 200
+  },
+  {
+   "id": "bat-ke-chan-chan",
+   "title": "Bát nước kê chân chạn",
+   "desc": "Chạn hoặc tủ bếp kê chân trong bát nước chống kiến",
+   "tags": [
+    "breeding site",
+    "indoor",
+    "kitchen",
+    "container"
+   ],
+   "w": 200,
+   "h": 200
+  },
+  {
+   "id": "lop-xe",
+   "title": "Lốp xe cũ",
+   "desc": "Lốp xe bỏ ngoài trời đọng nước mưa",
+   "tags": [
+    "breeding site",
+    "outdoor",
+    "discarded",
+    "rain"
+   ],
+   "w": 200,
+   "h": 200
+  },
+  {
+   "id": "hon-non-bo",
+   "title": "Hòn non bộ, bể cảnh",
+   "desc": "Hòn non bộ đặt trong bể nước cảnh, nước đọng lâu ngày",
+   "tags": [
+    "breeding site",
+    "outdoor",
+    "garden",
+    "ornamental"
+   ],
+   "w": 200,
+   "h": 200
+  },
+  {
+   "id": "khay-tu-lanh",
+   "title": "Khay nước tủ lạnh",
+   "desc": "Khay hứng nước xả đá dưới đáy tủ lạnh",
+   "tags": [
+    "breeding site",
+    "indoor",
+    "kitchen",
+    "appliance"
+   ],
+   "w": 200,
+   "h": 200
+  },
+  {
+   "id": "gao-dua",
+   "title": "Vỏ dừa, gáo dừa",
+   "desc": "Gáo dừa, vỏ dừa bỏ ngoài sân hứng nước mưa, hay gặp ở miền Nam",
+   "tags": [
+    "breeding site",
+    "outdoor",
+    "discarded",
+    "Nam Bo",
+    "rain"
+   ],
+   "w": 200,
+   "h": 200
+  },
+  {
+   "id": "chau-cay-canh",
+   "title": "Đĩa lót chậu cây cảnh",
+   "desc": "Chậu cây cảnh có đĩa lót đọng nước",
+   "tags": [
+    "breeding site",
+    "outdoor",
+    "garden",
+    "container"
+   ],
+   "w": 200,
+   "h": 200
+  }
+ ]
+}

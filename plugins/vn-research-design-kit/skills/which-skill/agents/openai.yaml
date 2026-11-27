@@ -1,0 +1,5 @@
+interface:
+  display_name: "Which skill"
+  short_description: "Find the skill or flow for a task"
+policy:
+  allow_implicit_invocation: false

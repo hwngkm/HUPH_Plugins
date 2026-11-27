@@ -1,0 +1,2 @@
+id,date,sfia_code,level_claimed,work_done,my_role,scope_and_autonomy,result_metric,verifier_name,verifier_role,verifier_contact_or_link,artefact_link,status
+E001,2026-11-01,NFTS,3,Load test of the patient booking API before launch,Designed the k6 scenarios and ran them; reported bottleneck,Chose tools and thresholds; reviewed by lead,p95 latency before and after index fix [TBD with report link],[TBD],Tech lead,[TBD],[TBD],draft

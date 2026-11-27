@@ -1,0 +1,22 @@
+{
+  "research-methods-kit": {
+    "version": "0.4.13",
+    "sha256": "2a92223c85fb253a5323fe22facdf4ba9f5e40ac2b80288a0a3364440b8c015c"
+  },
+  "eng-product-kit": {
+    "version": "0.7.11",
+    "sha256": "b66f6bfe03df69214a8cff609402aac739abfa4339f1afaae0b17db0e10bdeeb"
+  },
+  "architecture-design-kit": {
+    "version": "0.2.17",
+    "sha256": "3b901e374ba86d6793c42bb28e37c88e02aa7094caaddcc8fcd2348eca18b826"
+  },
+  "ai-leadership-governance-kit": {
+    "version": "0.1.8",
+    "sha256": "ef3ad27226f2df67509d2749f64ac85eae7d9a33eb40f0a4f15b6cf2e93e8739"
+  },
+  "vn-research-design-kit": {
+    "version": "0.8.7",
+    "sha256": "219c2641e9190fd8a8dfafefeee9671d403cadcae90da2335067e5320ee110b9"
+  }
+}

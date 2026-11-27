@@ -1,0 +1,15 @@
+# Python packages used by the 41 scripts of the 5 plugin kits. Python 3.11 to 3.13.
+pymupdf>=1.24.0
+playwright>=1.40.0
+networkx>=3.2
+numpy>=1.26.0
+pillow>=10.0.0
+python-docx>=1.1.0
+fonttools>=4.47.0
+pathspec>=0.12.0
+# Optional, codebase-onboarding symbol extraction: tree-sitter, tree-sitter-language-pack
+# Not installable with pip (install separately if you use the feature):
+#   Tesseract OCR with the Vietnamese data (vie)  - fulltext-retrieval OCR of scans
+#   git                                           - codebase-onboarding, repo-and-model-research
+#   Chromium for Playwright: python -m playwright install chromium  - diagram and slide PNG export
+#   tokei or scc (optional)                       - codebase-onboarding line counts

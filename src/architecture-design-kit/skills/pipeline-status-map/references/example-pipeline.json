@@ -1,0 +1,208 @@
+{
+ "eyebrow": "Ví dụ - bản demo trên Hugging Face",
+ "title": "Ứng dụng NLP mẫu: luồng xử lý và trạng thái hiện tại",
+ "subtitle": "Người dùng mở app Gradio trên Hugging Face Space. App tải trọng số PhoBERT-v2 và XLM-R từ Hub để phân loại. Trên Space, gọi Gemma-4 qua tunnel ngrok mặc định tắt (app.py dòng 391, ENABLE_REMOTE_LLM), nên phần giải thích đi theo chuỗi cache đồng bộ, rồi Gemini, rồi mẫu câu có sẵn. Kiến trúc lấy từ app.py và requirements.txt của Space your-org/demo-space.",
+ "footer": "Không đánh thức Space khi kiểm tra: chỉ đọc trạng thái qua Hub API. Các thành phần chạy trên máy cá nhân hoặc cần khóa bí mật được ghi là Chưa rõ thay vì đoán.",
+ "nodes": [
+  {
+   "id": "user",
+   "label": "Người dùng",
+   "sublabel": "Trình duyệt",
+   "tag": "NGOÀI HỆ THỐNG",
+   "col": 0,
+   "row": 1,
+   "check": {
+    "type": "none",
+    "reason": "Tác nhân bên ngoài, không có gì để kiểm tra"
+   }
+  },
+  {
+   "id": "space",
+   "label": "App Gradio (HF Space)",
+   "sublabel": "your-org/demo-space",
+   "tag": "UI + SUY LUẬN",
+   "col": 1,
+   "row": 1,
+   "focal": true,
+   "check": {
+    "type": "hf_space",
+    "id": "your-org/demo-space"
+   }
+  },
+  {
+   "id": "phobert",
+   "label": "PhoBERT-v2 multitask",
+   "sublabel": "best_model.pt trên Hub",
+   "tag": "MODEL PHÂN LOẠI",
+   "col": 2,
+   "row": 1,
+   "check": {
+    "type": "hf_repo",
+    "id": "your-org/phobert-multitask",
+    "repo_type": "model",
+    "require_files": [
+     "best_model.pt"
+    ]
+   },
+   "kind": "artifact"
+  },
+  {
+   "id": "xlmr",
+   "label": "XLM-R multitask",
+   "sublabel": "best_model.pt trên Hub",
+   "tag": "MODEL SO SÁNH",
+   "col": 2,
+   "row": 2,
+   "check": {
+    "type": "hf_repo",
+    "id": "your-org/xlmr-multitask",
+    "repo_type": "model",
+    "require_files": [
+     "best_model.pt"
+    ]
+   },
+   "kind": "artifact"
+  },
+  {
+   "id": "cache",
+   "label": "Cache giải thích",
+   "sublabel": "dataset nlp-cache",
+   "tag": "DỰ PHÒNG 1",
+   "col": 2,
+   "row": 3,
+   "check": {
+    "type": "hf_repo",
+    "id": "your-org/nlp-cache",
+    "repo_type": "dataset"
+   },
+   "kind": "artifact"
+  },
+  {
+   "id": "gemini",
+   "label": "Gemini API",
+   "sublabel": "dịch vụ cloud của Google",
+   "tag": "DỰ PHÒNG 2",
+   "col": 0,
+   "row": 2,
+   "check": {
+    "type": "unknown",
+    "reason": "Cần API key của Space, không kiểm tra từ đây"
+   }
+  },
+  {
+   "id": "ngrok",
+   "label": "Tunnel ngrok",
+   "sublabel": "LM_STUDIO_URL (secret)",
+   "tag": "MẠNG",
+   "col": 2,
+   "row": 0,
+   "check": {
+    "type": "unknown",
+    "reason": "Mặc định tắt trên Space (app.py dòng 391); biến môi trường và URL secret của Space không xem được từ đây nên không xác nhận được"
+   }
+  },
+  {
+   "id": "lmstudio",
+   "label": "LM Studio",
+   "sublabel": "máy cá nhân hoặc phiên Kaggle",
+   "tag": "SUY LUẬN XAI",
+   "col": 3,
+   "row": 0,
+   "check": {
+    "type": "unknown",
+    "reason": "Chạy trên máy cá nhân hoặc phiên Kaggle, không truy cập được từ đây"
+   }
+  },
+  {
+   "id": "gguf",
+   "label": "Gemma-4 E4B GGUF",
+   "sublabel": "Q4_K_M trên Hub",
+   "tag": "MODEL GIẢI THÍCH",
+   "col": 4,
+   "row": 0,
+   "check": {
+    "type": "hf_repo",
+    "id": "your-org/llm-explainer-merged",
+    "repo_type": "model",
+    "require_files": [
+     "gemma-4-e4b-it.Q4_K_M.gguf"
+    ]
+   },
+   "kind": "artifact"
+  }
+ ],
+ "edges": [
+  {
+   "from": "user",
+   "to": "space",
+   "label": "HTTPS"
+  },
+  {
+   "from": "space",
+   "to": "phobert",
+   "label": "tải trọng số"
+  },
+  {
+   "from": "space",
+   "to": "xlmr",
+   "label": "tải trọng số",
+   "label_pos": "end"
+  },
+  {
+   "from": "space",
+   "to": "ngrok",
+   "label": "mặc định tắt",
+   "label_pos": "end",
+   "flow": "off"
+  },
+  {
+   "from": "ngrok",
+   "to": "lmstudio",
+   "label": "/v1"
+  },
+  {
+   "from": "gguf",
+   "to": "lmstudio",
+   "label": "nạp model"
+  },
+  {
+   "from": "space",
+   "to": "cache",
+   "label": "giải thích, bước 1",
+   "flow": "main",
+   "label_pos": "end"
+  },
+  {
+   "from": "space",
+   "to": "gemini",
+   "label": "bước 2",
+   "flow": "fallback",
+   "route": "down-left"
+  }
+ ],
+ "paths": [
+  {
+   "name": "Phân loại bằng PhoBERT-v2",
+   "nodes": [
+    "space",
+    "phobert"
+   ]
+  },
+  {
+   "name": "Giải thích từ cache đồng bộ (mặc định trên Space)",
+   "nodes": [
+    "space",
+    "cache"
+   ]
+  },
+  {
+   "name": "Giải thích trực tiếp bằng Gemma-4 qua ngrok (mặc định tắt)",
+   "nodes": [
+    "space",
+    "ngrok",
+    "lmstudio",
+    "gguf"
+   ]
+  }
+ ]
+}

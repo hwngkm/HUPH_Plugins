@@ -1,0 +1,344 @@
+[
+ {
+  "id": "c01",
+  "request": "Danh mục tài liệu tham khảo luận văn của mình có 62 bài, check giúp bài nào đã bị rút hoặc có đính chính, và DOI có khớp với tên bài không",
+  "best": "claim-verification",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c02",
+  "request": "Mình có khoảng 40 bài về KAP sốt xuất huyết, muốn xem bài nào trích bài nào, chia cụm ra sao, bài bị retract thì đánh dấu luôn trên bản đồ",
+  "best": "literature-network-map",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c03",
+  "request": "Đọc kỹ giúp mình bài RCT trong file PDF đính kèm, đối chiếu CONSORT xem báo cáo thiếu gì và có nguy cơ sai lệch chỗ nào",
+  "best": "research-quality-appraisal",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c04",
+  "request": "Nhóm mình đang làm tổng quan hệ thống 14 nghiên cứu can thiệp giáo dục cho người ĐTĐ type 2, cần chấm RoB 2 từng bài rồi GRADE cho outcome HbA1c",
+  "best": "systematic-review-workflow",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c05",
+  "request": "Thầy gửi 3 cái PMID bảo xem bài nào chất lượng tốt nhất, mà mình chưa có file bài nào cả",
+  "best": "fulltext-retrieval",
+  "alternates": [
+   "research-quality-appraisal"
+  ],
+  "boundary": true
+ },
+ {
+  "id": "c06",
+  "request": "Có file PDF scan nguyên số tạp chí Y học dự phòng năm 2009, chữ bị lỗi font kiểu TCVN3, tách giúp mình ra từng bài và sửa chữ cho đọc được",
+  "best": "fulltext-retrieval",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c07",
+  "request": "Data khảo sát 420 người, mình muốn chạy hồi quy logistic tìm yếu tố liên quan đến thực hành phòng SXH, chọn biến đưa vào mô hình thế nào và báo OR kèm 95% CI",
+  "best": "statistical-analysis-plan",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c08",
+  "request": "Làm cho TYT một dashboard Streamlit theo dõi số ca bệnh theo tuần, có filter theo tổ dân phố và cảnh báo khi tăng đột biến",
+  "best": "data-science-analytics",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c09",
+  "request": "Before we collect any data, I need a written plan of which test we run for each objective, how we handle missing answers, and what the primary outcome model is.",
+  "best": "statistical-analysis-plan",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c10",
+  "request": "Vẽ giúp mình sơ đồ PRISMA từ số này: 1203 bản ghi tìm được, loại trùng 310, sàng lọc 893, loại 801, đọc toàn văn 92, đưa vào 14",
+  "best": "diagram-design",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c11",
+  "request": "Mình muốn một sơ đồ bấm vào từng bước thấy dữ liệu đi từ Zalo mini app qua API tới LLM rồi trả về, có nút chuyển giữa bản dev và bản prod",
+  "best": "architecture-diagram",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c12",
+  "request": "Mới nhận lại repo dự án của nhóm cũ, chưa biết nó tổ chức ra sao, muốn hiểu kiến trúc tổng thể rồi chọn cách vẽ cho hợp",
+  "best": "architecture-understanding",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c13",
+  "request": "Write an ADR on why we picked Supabase over Firebase, plus a C4 container view of the system in Structurizr DSL.",
+  "best": "enterprise-architecture",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c14",
+  "request": "File .drawio cũ của nhóm nhìn rối quá, vẽ lại cho gọn và đẹp theo style chung của mấy hình khác",
+  "best": "diagram-import",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c15",
+  "request": "Email gửi anh Thăng xin lùi lịch họp mình nhờ AI viết nghe cứng và khách sáo quá, sửa lại cho tự nhiên giùm, giữ nguyên ý",
+  "best": "humanizer-vi",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c16",
+  "request": "Phần bàn luận chương 4 luận văn đọc như máy viết, đoạn nào cũng mở bằng 'Bên cạnh đó', sửa văn phong giúp mà giữ nguyên số liệu và trích dẫn",
+  "best": "van-khoa-hoc-tieng-viet-tu-nhien",
+  "alternates": [
+   "humanizer-vi"
+  ],
+  "boundary": true
+ },
+ {
+  "id": "c17",
+  "request": "Our hospital board wants a three year AI roadmap and a shortlist of which AI projects to fund first.",
+  "best": "ai-strategy-transformation",
+  "alternates": [],
+  "boundary": false
+ },
+ {
+  "id": "c18",
+  "request": "Mình cần chuẩn bị hồ sơ nộp hội đồng đạo đức cho nghiên cứu phỏng vấn người bệnh ung thư, gồm cả phiếu đồng ý tham gia",
+  "best": "research-ethics-protocol",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c19",
+  "request": "Đề tài của mình mới chỉ là 'sức khoẻ tâm thần sinh viên y', còn mơ hồ lắm, giúp chốt câu hỏi nghiên cứu, mục tiêu cụ thể và các biến số",
+  "best": "research-question-design",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c20",
+  "request": "Đoạn đặt vấn đề mình chốt ý xong rồi nhưng đọc lủng củng, câu dài lê thê, chỉnh văn cho mượt giùm",
+  "best": "van-khoa-hoc-tieng-viet-tu-nhien",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c21",
+  "request": "Công ty định đưa chatbot tư vấn cho bệnh nhân vào dùng, cần dựng khung quản trị AI cho cả tổ chức: chính sách, phân tầng rủi ro, sổ rủi ro, đối chiếu Luật Trí tuệ nhân tạo và EU AI Act",
+  "best": "ai-governance-risk-compliance",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c22",
+  "request": "Trước khi bật tính năng AI gợi ý thực đơn cho bệnh nhân ĐTĐ, đánh giá giúp tác động: ai bị ảnh hưởng, có công bằng giữa người cao tuổi và người trẻ không, cần minh bạch đến đâu",
+  "best": "ai-ethics-impact-assessment",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c23",
+  "request": "App mình lưu hồ sơ bệnh nhân, lại có agent tự gọi tool, review bảo mật giúp: prompt injection, lộ API key, phân quyền truy cập",
+  "best": "secure-engineering",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c24",
+  "request": "We need a DPIA for our new patient messaging product under Vietnam's personal data rules before launch.",
+  "best": "secure-engineering",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c25",
+  "request": "Làm 5 slide kết quả khảo sát cho buổi bảo vệ, nhiều số liệu, cần bố cục chặt và xuất ra pptx",
+  "best": "slide-infographic-vi",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c26",
+  "request": "Mình tải sẵn template Slidesgo rồi, đổ nội dung báo cáo thực tập cộng đồng vào, giữ logo trường và kiểm tra font có hiện đủ dấu tiếng Việt",
+  "best": "slide-template-adapter",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c27",
+  "request": "Làm poster khoa học khổ A0 cho hội nghị, có tóm tắt bằng hình và bản đồ Việt Nam tô màu tỷ lệ mắc theo tỉnh",
+  "best": "scientific-visual-design",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c28",
+  "request": "The HIS at the district hospital went down for four hours last night. Help us set up downtime procedures and a backup restore drill.",
+  "best": "infrastructure-operations",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c29",
+  "request": "Bộ slide pitch bên thread kia làm xong rồi, bạn rà độc lập giùm: số có khớp nguồn không, font nhúng thật chưa, có lỗi so với bản đã duyệt không",
+  "best": "phan-bien-doc-lap-slide",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c30",
+  "request": "Is my Streamlit demo on Hugging Face Spaces still alive? Show each part of the pipeline with whether it is actually working right now.",
+  "best": "pipeline-status-map",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c31",
+  "request": "Câu hỏi yếu tố nguy cơ lao ở người cao tuổi thì nên làm cắt ngang hay bệnh chứng, mỗi cái dính sai lệch gì",
+  "best": "study-design-selection",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c32",
+  "request": "Tính cỡ mẫu cho khảo sát KAP ở 6 phường, chọn mẫu cụm 2 giai đoạn, nhớ cộng design effect và tỷ lệ không trả lời",
+  "best": "sample-size-calculation",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c33",
+  "request": "Dịch xuôi dịch ngược thang đo PHQ-9 sang tiếng Việt, rồi sau pilot tính Cronbach alpha với kiểm tra hiệu lực nội dung",
+  "best": "measurement-instruments",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c34",
+  "request": "Đã có 18 bản gỡ băng phỏng vấn sâu cán bộ y tế, giờ cần mã hoá và phân tích chủ đề sao cho chặt",
+  "best": "qualitative-methods",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c35",
+  "request": "Write me a Python script that runs Whisper on a folder of interview recordings and saves one transcript per file. Keep it minimal.",
+  "best": "ponytail-vi",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c36",
+  "request": "Nghị định 13/2023 về bảo vệ dữ liệu cá nhân còn hiệu lực không, đã có luật hay văn bản nào thay thế chưa",
+  "best": "vn-legal-policy-research",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c37",
+  "request": "Soạn công văn gửi Sở Y tế xin phối hợp tổ chức khảo sát, trình bày đúng thể thức",
+  "best": "vn-document-format",
+  "alternates": [],
+  "boundary": false
+ },
+ {
+  "id": "c38",
+  "request": "Danh mục tài liệu tham khảo đang lộn xộn đủ kiểu, chuyển hết sang Vancouver giúp mình",
+  "best": "vn-document-format",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c39",
+  "request": "Rà file báo cáo cuối bỏ hết dấu gạch dài, mũi tên với emoji trước khi nộp",
+  "best": "vn-output-hygiene",
+  "alternates": [],
+  "boundary": false
+ },
+ {
+  "id": "c40",
+  "request": "Viết bài báo tiếng Việt từ kết quả phân tích và bảng số liệu mình đã có, theo hướng dẫn gửi bài của Tạp chí Y học Việt Nam",
+  "best": "research-manuscript-orchestrator",
+  "alternates": [],
+  "boundary": false
+ },
+ {
+  "id": "c41",
+  "request": "The system prompt for my nutrition chatbot gives unstable JSON, sometimes fields go missing. Fix the prompt.",
+  "best": "prompt-engineering",
+  "alternates": [],
+  "boundary": false
+ },
+ {
+  "id": "c42",
+  "request": "Muốn làm agent gỡ băng nhiều bước: nên để workflow cố định hay cho agent tự gọi tool, rồi quản lý context với duyệt thao tác thế nào",
+  "best": "agent-harness-design",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c43",
+  "request": "How many parameters does PhoWhisper large have, what license is it under, and is it gated?",
+  "best": "repo-and-model-research",
+  "alternates": [],
+  "boundary": false
+ },
+ {
+  "id": "c44",
+  "request": "FastAPI or Express for this small internal app, and is pdfplumber still actively maintained enough to depend on?",
+  "best": "tech-stack-selection",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c45",
+  "request": "Build the whole MVP: login, a form to log meals, a Postgres database, tests, and deploy it.",
+  "best": "fullstack-delivery",
+  "alternates": [],
+  "boundary": false
+ },
+ {
+  "id": "c46",
+  "request": "Chatbot dinh dưỡng hôm qua trả lời sai liều insulin cho nhiều người dùng, giờ xử lý sao: tắt tính năng, rollback mô hình, có phải báo cơ quan nào không",
+  "best": "ai-incident-response",
+  "alternates": [],
+  "boundary": true
+ },
+ {
+  "id": "c47",
+  "request": "Red-team our clinical assistant for misuse and dangerous answers before release, and write up a safety case.",
+  "best": "ai-safety-engineering",
+  "alternates": [
+   "ai-ethics-impact-assessment"
+  ],
+  "boundary": true
+ },
+ {
+  "id": "c48",
+  "request": "Mình mới có ý tưởng nghiên cứu về thuốc lá điện tử ở học sinh THPT, chưa biết bắt đầu từ đâu, lập giúp lộ trình các bước tới lúc công bố",
+  "best": "research-project-lifecycle",
+  "alternates": [],
+  "boundary": false
+ }
+]

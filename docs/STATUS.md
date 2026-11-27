@@ -1,0 +1,71 @@
+# Tình trạng bộ plugin (cập nhật 27/11/2026)
+
+Bản đầy đủ hơn nằm ở project claude.ai "Xây dựng plugin cá nhân" (claude/plugin-status.md). Phiên tự cải tiến hằng tuần ghi kết quả vào file này.
+
+## Phiên bản
+
+| Plugin | Nguồn (src/) | Bản build (plugins/) |
+|---|---|---|
+| vn-research-design-kit | 0.8.4 | 0.8.4 |
+| research-methods-kit | 0.4.11 | 0.4.11 |
+| eng-product-kit | 0.7.9 | 0.7.9 |
+| architecture-design-kit | 0.2.14 | 0.2.14 |
+| ai-leadership-governance-kit | 0.1.6 | 0.1.6 |
+
+Version vn = kim với minor + 1, giữ patch.
+
+## Quyết định đã chốt
+
+- Chỉ chủ repo và thành viên nội bộ dùng, không phát hành công khai.
+- BioRender chỉ dùng gói free; Servier không gọi bằng script.
+- Không chép code GPL/AGPL. Repo MIT hoặc Apache: học ý tưởng, tự viết, ghi nguồn.
+- Tải toàn văn chỉ từ nguồn truy cập mở hợp pháp; không Sci-Hub, LibGen.
+- Agent Plugins 1.0.0, chưa 1.1.0 (lý do trong docs/WATCHLIST.md).
+- Sửa skill theo vòng tự cải tiến (Weng 2026), quy trình trong docs/SELF-IMPROVEMENT.md.
+
+## Kiểm định định tuyến
+
+- Vòng 4 đến 10: 45, 50, 60, 50, 40, 24, 30 câu mới; vòng gần nhất 29 OK, 1 hoà, 0 sai.
+- Vòng 16 và 17: chấm lại sau sửa, 8/8 và 5/5 OK.
+- Vòng 11 (27/11/2026): 48 ca do agent độc lập viết (40 ca ranh giới) và 24 ca mới cho 28 skill được tỉa; mỗi lượt chấm là một agent mới chỉ đọc tên và mô tả; dữ liệu trong docs/evals/2026-11-27.
+
+## Nhật ký sửa mô tả (dự đoán và kết quả)
+
+| Ngày hoặc vòng | Sửa | Dự đoán | Kết quả |
+|---|---|---|---|
+| 8 | statistical-analysis-plan nhận làm sạch file .xlsx/.csv | ca làm sạch file khảo sát chuyển sang SAP | đúng (vòng 9) |
+| 9 | thêm "for analysis"; xlsx giữ gộp và đổi dạng sheet không phân tích | ca gộp sheet về xlsx, ca có phân tích ở lại SAP | giữ |
+| 8 | thêm "bài bị rút", "retracted" cho literature-network-map | ca kiểm bài bị rút về literature-network-map | thay ở vòng 10 |
+| 10 | claim-verification nhận bài bị rút, expression of concern, đính chính | danh mục tài liệu về claim-verification, bản đồ về literature-network-map | đúng 4/4 ca |
+| 10 | fulltext-retrieval nhận tách PDF cả số, kể cả file đính kèm | ca PDF cả số đính kèm hết hoà | đúng 3/3 ca |
+| 16 | script bản đồ đánh dấu thu hồi, EoC, đính chính; bỏ trigger "retracted node" | bản đồ về literature-network-map, danh mục hoặc một bài về claim-verification | đúng 8/8 ca |
+| 17 | research-quality-appraisal thêm "đọc kỹ bài này", "three-pass reading" | RoB trong tổng quan ở lại systematic-review-workflow; link bài đi fulltext-retrieval trước | đúng 5/5 ca |
+| 27/11/2026 | thêm session-handoff và which-skill dạng user-invoked (disable-model-invocation) | danh sách skill model-invoked giữ 36.274 ký tự; build chặn router thiếu tên skill | đúng: 36.274 ký tự, xoá thử sustainable-ai khỏi router thì build dừng |
+| 27/11/2026, vòng 11 | tỉa 28 mô tả dài nhất theo mỗi nhánh một trigger, giữ mọi câu trỏ ranh giới; giữ lại retracted, expression of concern (vòng 10) và three-pass reading (vòng 17) | danh sách skill model-invoked giảm khoảng 15%, không ca nào rơi | đúng: 36.274 còn 30.501 ký tự; 48 ca cũ 48/48 trước và sau; 24 ca mới 24/24 trước và sau (docs/evals/2026-11-27) |
+
+## Pháp lý đã đối chiếu bản chính thức
+
+- Nghị định 392/2026/NĐ-CP, Chương VII (Điều 42 đến 47), Điều 48, Điều 49 khoản 3: Công báo số 566 ngày 30/10/2026, trang 77 đến 81.
+- Nghị định 356/2025/NĐ-CP bản gốc, Điều 19 khoản 4 đến 6: vbpl.moj.gov.vn.
+
+## Bài học
+
+- Không dùng "<" trần khi thay ký tự trong SVG; không thay tên riêng trong code.
+- Không chạy code repo tải từ ngoài.
+- f-string lồng cùng loại ngoặc kép chỉ chạy từ Python 3.12: kiểm parse trên 3.11.
+- Hook đóng gói trong plugin không chạy trên Antigravity IDE: đăng ký hook toàn cục.
+- Dấu | trong ô bảng markdown tách ô kể cả trong backtick.
+- Cài skill lẻ làm rơi licenses/ cấp kit: build chép giấy phép vào từng skill.
+- Nội dung đổi mà không tăng version thì người dùng Claude Code không nhận bản mới.
+- Đường dẫn `../<skill>/` trong SKILL.md gãy khi cài skill lẻ: build kiểm đường dẫn nằm trong cùng kit, make_skill_zips.py báo skill cần tải kèm; skill mới gọi skill khác bằng "Call the Skill tool with".
+- Phép thử trên dữ liệu thật bắt được lỗi mà --help và compile không bắt (loại kiểm gõ sai, thiếu trường, regex khớp nhầm thân bài): mỗi script chính cần ít nhất một phép thử chức năng.
+- PyYAML không báo khoá trùng trong frontmatter, trình cài `npx skills` thì báo: skillcheck.py kiểm khoá trùng.
+
+## Lịch sử phiên tự cải tiến
+
+| Ngày | Kết quả |
+|---|---|
+| 26/11/2026 | Dựng repo, chưa có phiên tự động nào chạy |
+| 27/11/2026 | Chạy thử từ repo (docs/trials/2026-11-27.md): 4 lớp, sửa 7 lỗi và chỗ chưa rõ |
+| 27/11/2026 | Vòng 11 tỉa mô tả, chạy tay trong phiên của chủ repo, PR riêng |
+| 27/11/2026 | Học từ mattpocock/skills (MIT, commit 6f7f783): user-invoked skill, router, handoff, writing-for-agents, kiểm khoá trùng, đường dẫn chéo, cài Codex và Copilot qua marketplace |

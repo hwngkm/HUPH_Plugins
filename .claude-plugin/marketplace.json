@@ -1,0 +1,34 @@
+{
+  "name": "vn-agent-kits",
+  "description": "Internal research, engineering, architecture and AI governance kits",
+  "owner": {
+    "name": "hwngkm"
+  },
+  "plugins": [
+    {
+      "name": "research-methods-kit",
+      "source": "./plugins/research-methods-kit",
+      "description": "Scientific research methods for health, public health and AI studies: research questions, study design, sample size (script), instruments and validation, statistical analysis plans, qualitative methods, systematic reviews and meta-analysis, citation network maps with paper metrics and similarity (open data, script), protocols and ethics review (Vietnamese rules looked up live), quality appraisal with reporting guidelines, risk of bias tools and GRADE, and the research lifecycle."
+    },
+    {
+      "name": "eng-product-kit",
+      "source": "./plugins/eng-product-kit",
+      "description": "Engineering, data, AI and product skills: stack selection, full-stack, DevOps/SRE, MLOps/LLMOps, AIOps, agent harnesses, security (OWASP 2025, LLM risks), data systems, non-functional testing, AI ethics and impact assessment, BA and project management, tech finance (TCO, NPV, LLM/cloud cost), infrastructure operations, data science and analytics, repo and model research, design thinking, tech R&D roles, SFIA growth plan with the CWA 18398 AI role map."
+    },
+    {
+      "name": "architecture-design-kit",
+      "source": "./plugins/architecture-design-kit",
+      "description": "Understand and draw software architecture: editorial diagrams in the user's brand (diagram-design), C4 + arc42 + ADR modelling and review (enterprise-architecture), codebase onboarding wikis (codebase-onboarding), interactive click-through flows (architecture-diagram), live-checked pipeline status maps (pipeline-status-map), and a router skill. Bundles four MIT-licensed upstream skills."
+    },
+    {
+      "name": "ai-leadership-governance-kit",
+      "source": "./plugins/ai-leadership-governance-kit",
+      "description": "Top-level AI leadership skills mapped to the SFIA 9 skills of the 37 CWA 18398 AI role profiles: AI strategy and transformation, governance, risk and compliance (VN AI law, EU AI Act, ISO/IEC 42001), audit and assurance, AI safety engineering, human-AI interaction, AI incident response and reporting, AI workforce and literacy, sustainable AI."
+    },
+    {
+      "name": "vn-research-design-kit",
+      "source": "./plugins/vn-research-design-kit",
+      "description": "Research, writing and slide/poster design workflows: manuscript orchestration, natural Vietnamese scientific prose, humanizing text, template-based and infographic slides, independent slide review, scientific visuals, prompt/skill engineering, lean coding, Vietnamese legal/policy research, official document format (Nghị định 30/2020), house rules enforced by hooks (no AI glyphs, standard formats, mandatory legal lookup)."
+    }
+  ]
+}

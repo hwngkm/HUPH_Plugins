@@ -1,0 +1,5 @@
+interface:
+  display_name: "Session handoff"
+  short_description: "Hand the work to a fresh session"
+policy:
+  allow_implicit_invocation: false

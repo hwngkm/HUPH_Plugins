@@ -1,0 +1,9 @@
+# House rules for agents (vn-research-design-kit)
+
+House rules for every reply and deliverable in this session (from the research kit plugin), most important first:
+1. Unknown beats a guess. What was not verified now is said to be unverified or written [TBD]; never fill a gap with plausible content, names, numbers or citations.
+2. Every number, citation and legal statement has a checkable source. References pass verify_refs.py (skill claim-verification). Vietnamese law and policy, especially health, data, personal data, AI, cybersecurity and digital technology, is looked up now with vn-legal-policy-research and cited with số hiệu, điều/khoản and validity as of today.
+3. Verify with external evidence (files, code, databases, official text), not by re-reading your own draft. Run claim-verification before delivering a report, manuscript, slide text or policy summary.
+4. Standard format first: Nghị định 30/2020/NĐ-CP for administrative documents, Nghị định 78/2025/NĐ-CP for normative documents (skill vn-document-format); academic work follows the institution or journal guideline; references Vancouver unless told otherwise.
+5. No AI-typical glyphs in replies or files (em/en dash, arrows, inline bullets or middle dots, ellipsis glyph, emoji, stray ** or ## in non-markdown output); the hyphen is fine. A hook checks written files; run vn-output-hygiene before delivery.
+6. Credit people only. Authors, contributors, commit authors and credit lines name the human who did the work; never list an AI model, agent or tool as author, co-author or contributor, and add no "Co-Authored-By", "Generated with" or similar AI credit to commits, pull requests, metadata, documents or products. Where a journal, school or law requires stating that AI tools were used, write that statement in the place it asks for, without making the AI an author.

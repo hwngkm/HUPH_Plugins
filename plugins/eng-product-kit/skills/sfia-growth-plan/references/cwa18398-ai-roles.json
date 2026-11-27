@@ -1,0 +1,2253 @@
+{
+ "source": "https://sfia-online.org/en/tools-and-resources/ai-skills-framework/illustrative-levelled-role-archetypes-for-cwa-18398-ai-professional-role-profiles-mapped-to-sfia",
+ "retrieved": "2026-11-24",
+ "basis": "CWA 18398:2026 Annex B role profiles mapped by the SFIA Foundation to SFIA 9; indicative, tailor to context",
+ "note": "Codes, level numbers and skill names only. Level descriptions are not reproduced (SFIA licence); read them at skill_url.",
+ "skill_url": "https://sfia-online.org/en/skillcode/9/{code}",
+ "target_rule": "target = highest level defined for the skill in SFIA 9 that does not exceed the top level of any role that maps it",
+ "roles": {
+  "Data Scientist": {
+   "group": "Data processing and analysis",
+   "levels": [
+    3,
+    6
+   ],
+   "core": [
+    "DATS",
+    "MLNG",
+    "DAAN",
+    "VISL",
+    "TEST",
+    "AIDE"
+   ],
+   "support": [
+    "DATM",
+    "DENG",
+    "DTAN",
+    "BUSA",
+    "RSCH",
+    "MEAS"
+   ]
+  },
+  "Data Curation Lead": {
+   "group": "Data processing and analysis",
+   "levels": [
+    4,
+    6
+   ],
+   "core": [
+    "DATM",
+    "DENG",
+    "DTAN",
+    "IRMG",
+    "PEDP",
+    "AIDE"
+   ],
+   "support": [
+    "ANCC",
+    "BURM",
+    "MEAS",
+    "QUMG",
+    "RLMT"
+   ]
+  },
+  "Data Analyst": {
+   "group": "Data processing and analysis",
+   "levels": [
+    2,
+    6
+   ],
+   "core": [
+    "DAAN",
+    "BINT",
+    "VISL",
+    "DATS",
+    "BUSA"
+   ],
+   "support": [
+    "DATM",
+    "DTAN",
+    "PEDP",
+    "REQM",
+    "AIDE"
+   ]
+  },
+  "Data Engineer": {
+   "group": "Data processing and analysis",
+   "levels": [
+    2,
+    6
+   ],
+   "core": [
+    "DENG",
+    "DATM",
+    "DTAN",
+    "CFMG",
+    "SINT",
+    "SCTY"
+   ],
+   "support": [
+    "DBAD",
+    "DEPL",
+    "ITOP",
+    "ANCC",
+    "DATS"
+   ]
+  },
+  "AI Data Trainer": {
+   "group": "Data processing and analysis",
+   "levels": [
+    1,
+    5
+   ],
+   "core": [
+    "ANCC",
+    "DATM",
+    "QUAS",
+    "TEST",
+    "AIDE"
+   ],
+   "support": [
+    "DATS",
+    "MLNG",
+    "REQM",
+    "LEDA"
+   ]
+  },
+  "AI Business Analyst": {
+   "group": "Data processing and analysis",
+   "levels": [
+    2,
+    6
+   ],
+   "core": [
+    "BUSA",
+    "REQM",
+    "FEAS",
+    "BENM",
+    "DAAN",
+    "RLMT"
+   ],
+   "support": [
+    "AIDE",
+    "BURM",
+    "OCEN",
+    "PROD",
+    "BPRE"
+   ]
+  },
+  "AI Architect": {
+   "group": "Development",
+   "levels": [
+    4,
+    6
+   ],
+   "core": [
+    "ARCH",
+    "DESN",
+    "STPL",
+    "DENG",
+    "SCTY",
+    "SINT"
+   ],
+   "support": [
+    "IFDN",
+    "DATM",
+    "MLNG",
+    "BURM",
+    "AIDE",
+    "SUST"
+   ]
+  },
+  "AI Product Designer": {
+   "group": "Development",
+   "levels": [
+    3,
+    5
+   ],
+   "core": [
+    "HCEV",
+    "UNAN",
+    "USEV",
+    "ACIN",
+    "REQM",
+    "AIDE"
+   ],
+   "support": [
+    "CEXP",
+    "PROD",
+    "TEST",
+    "ARCH"
+   ]
+  },
+  "AI Engineer": {
+   "group": "Development",
+   "levels": [
+    2,
+    6
+   ],
+   "core": [
+    "MLNG",
+    "PROG",
+    "SWDN",
+    "SINT",
+    "TEST",
+    "DENG"
+   ],
+   "support": [
+    "DEPL",
+    "CFMG",
+    "SLEN",
+    "SCTY",
+    "AIDE",
+    "METL"
+   ]
+  },
+  "AI Application Developer": {
+   "group": "Development",
+   "levels": [
+    2,
+    5
+   ],
+   "core": [
+    "PROG",
+    "SWDN",
+    "SINT",
+    "TEST",
+    "MLNG"
+   ],
+   "support": [
+    "DEPL",
+    "CFMG",
+    "SCTY",
+    "AIDE",
+    "REQM"
+   ]
+  },
+  "AI Researcher": {
+   "group": "Development",
+   "levels": [
+    3,
+    6
+   ],
+   "core": [
+    "RSCH",
+    "MLNG",
+    "DATS",
+    "EMRG",
+    "INOV"
+   ],
+   "support": [
+    "AIDE",
+    "SFEN",
+    "MEAS",
+    "VISL",
+    "NUAN"
+   ]
+  },
+  "AI Quality & Evaluation Specialist": {
+   "group": "Development",
+   "levels": [
+    3,
+    6
+   ],
+   "core": [
+    "TEST",
+    "NFTS",
+    "QUAS",
+    "MEAS",
+    "MLNG",
+    "AIDE"
+   ],
+   "support": [
+    "BPTS",
+    "QUMG",
+    "AUDT",
+    "BURM",
+    "SCTY"
+   ]
+  },
+  "AI Deployment Engineer": {
+   "group": "Operations",
+   "levels": [
+    2,
+    5
+   ],
+   "core": [
+    "DEPL",
+    "RELM",
+    "CHMG",
+    "SINT",
+    "CFMG",
+    "ITOP"
+   ],
+   "support": [
+    "TEST",
+    "SLEN",
+    "SCTY",
+    "ASUP",
+    "MEAS"
+   ]
+  },
+  "MLOps Engineer": {
+   "group": "Operations",
+   "levels": [
+    2,
+    6
+   ],
+   "core": [
+    "SLEN",
+    "METL",
+    "CFMG",
+    "DEPL",
+    "RELM",
+    "MEAS"
+   ],
+   "support": [
+    "MLNG",
+    "DENG",
+    "CHMG",
+    "ITOP",
+    "SCTY",
+    "ASUP"
+   ]
+  },
+  "AI Reliability Engineer": {
+   "group": "Operations",
+   "levels": [
+    2,
+    6
+   ],
+   "core": [
+    "AVMT",
+    "CPMG",
+    "COPL",
+    "NFTS",
+    "MEAS",
+    "PBMG"
+   ],
+   "support": [
+    "TEST",
+    "BURM",
+    "SLEN",
+    "ASUP",
+    "SCTY"
+   ]
+  },
+  "AI Observability & Monitoring Specialist": {
+   "group": "Operations",
+   "levels": [
+    1,
+    5
+   ],
+   "core": [
+    "MEAS",
+    "ASUP",
+    "ITOP",
+    "PBMG",
+    "DATS",
+    "SLEN"
+   ],
+   "support": [
+    "TEST",
+    "CFMG",
+    "BURM",
+    "SCTY"
+   ]
+  },
+  "AI Incident Response & Reporting Lead": {
+   "group": "Operations",
+   "levels": [
+    2,
+    6
+   ],
+   "core": [
+    "USUP",
+    "PBMG",
+    "BURM",
+    "SCAD",
+    "MEAS",
+    "RLMT"
+   ],
+   "support": [
+    "ASUP",
+    "SCTY",
+    "INAS",
+    "PEDP",
+    "AUDT"
+   ]
+  },
+  "AI Platform Engineer": {
+   "group": "Operations",
+   "levels": [
+    3,
+    6
+   ],
+   "core": [
+    "ITOP",
+    "IFDN",
+    "CFMG",
+    "SCTY",
+    "IAMT",
+    "CPMG"
+   ],
+   "support": [
+    "DEPL",
+    "SINT",
+    "ASUP",
+    "DBAD",
+    "SLEN",
+    "SLMO"
+   ]
+  },
+  "AI Security Specialist": {
+   "group": "Support",
+   "levels": [
+    3,
+    6
+   ],
+   "core": [
+    "SCTY",
+    "SCAD",
+    "VUAS",
+    "PENT",
+    "BURM",
+    "INAS"
+   ],
+   "support": [
+    "THIN",
+    "IAMT",
+    "ARCH",
+    "PBMG",
+    "AIDE"
+   ]
+  },
+  "AI Service Support Specialist": {
+   "group": "Support",
+   "levels": [
+    1,
+    5
+   ],
+   "core": [
+    "CSMG",
+    "ASUP",
+    "USUP",
+    "PBMG",
+    "KNOW"
+   ],
+   "support": [
+    "ITOP",
+    "SLMO",
+    "CEXP",
+    "ETDL",
+    "AIDE"
+   ]
+  },
+  "AI Educator": {
+   "group": "Guidance",
+   "levels": [
+    3,
+    6
+   ],
+   "core": [
+    "TMCR",
+    "ETDL",
+    "LEDA",
+    "PDSV",
+    "KNOW",
+    "AIDE"
+   ],
+   "support": [
+    "DATS",
+    "MLNG",
+    "RLMT",
+    "BUSA",
+    "TECH"
+   ]
+  },
+  "AI Advisor": {
+   "group": "Guidance",
+   "levels": [
+    4,
+    6
+   ],
+   "core": [
+    "TECH",
+    "CNSL",
+    "EMRG",
+    "FEAS",
+    "BUSA",
+    "RLMT"
+   ],
+   "support": [
+    "INOV",
+    "ITSP",
+    "BURM",
+    "AIDE",
+    "BENM",
+    "BPRE"
+   ]
+  },
+  "AI Safety Specialist": {
+   "group": "Guidance",
+   "levels": [
+    3,
+    6
+   ],
+   "core": [
+    "SFEN",
+    "SFAS",
+    "BURM",
+    "TEST",
+    "AIDE",
+    "SCTY"
+   ],
+   "support": [
+    "MEAS",
+    "USUP",
+    "MLNG",
+    "INAS",
+    "PEDP"
+   ]
+  },
+  "Responsible AI Officer": {
+   "group": "Guidance",
+   "levels": [
+    4,
+    6
+   ],
+   "core": [
+    "AIDE",
+    "BURM",
+    "PEDP",
+    "QUMG",
+    "RLMT",
+    "KNOW"
+   ],
+   "support": [
+    "GOVN",
+    "AUDT",
+    "TMCR",
+    "ETDL",
+    "ACIN",
+    "SCTY"
+   ]
+  },
+  "Sustainable AI Lead": {
+   "group": "Guidance",
+   "levels": [
+    4,
+    6
+   ],
+   "core": [
+    "SUST",
+    "MEAS",
+    "ITSP",
+    "ARCH",
+    "COMG",
+    "SUPP"
+   ],
+   "support": [
+    "DENG",
+    "ITOP",
+    "CPMG",
+    "AIDE",
+    "RLMT",
+    "TMCR"
+   ]
+  },
+  "Human-AI Interaction Lead": {
+   "group": "Guidance",
+   "levels": [
+    3,
+    6
+   ],
+   "core": [
+    "HCEV",
+    "UNAN",
+    "USEV",
+    "ACIN",
+    "REQM",
+    "AIDE"
+   ],
+   "support": [
+    "LEDA",
+    "ETDL",
+    "MEAS",
+    "BURM",
+    "CEXP",
+    "BPTS"
+   ]
+  },
+  "AI Transformation Lead": {
+   "group": "Management",
+   "levels": [
+    5,
+    7
+   ],
+   "core": [
+    "ITSP",
+    "BPRE",
+    "CIPM",
+    "OCEN",
+    "BENM",
+    "RLMT",
+    "INOV"
+   ],
+   "support": [
+    "OCDV",
+    "ORDI",
+    "POMG",
+    "PGMG",
+    "AIDE",
+    "DATM"
+   ]
+  },
+  "Chief AI Officer (CAIO)": {
+   "group": "Management",
+   "levels": [
+    6,
+    7
+   ],
+   "core": [
+    "ITSP",
+    "GOVN",
+    "POMG",
+    "BURM",
+    "AIDE",
+    "OCDV",
+    "RLMT"
+   ],
+   "support": [
+    "INOV",
+    "BENM",
+    "SUST",
+    "SCTY",
+    "PEDP",
+    "PROD"
+   ]
+  },
+  "AI Tech Lead": {
+   "group": "Management",
+   "levels": [
+    4,
+    6
+   ],
+   "core": [
+    "ARCH",
+    "DESN",
+    "SWDN",
+    "MLNG",
+    "DLMG",
+    "SLEN"
+   ],
+   "support": [
+    "PROG",
+    "SINT",
+    "DENG",
+    "TEST",
+    "SCTY",
+    "AIDE"
+   ]
+  },
+  "AI Manager": {
+   "group": "Management",
+   "levels": [
+    5,
+    6
+   ],
+   "core": [
+    "PEMT",
+    "PDSV",
+    "RESC",
+    "DLMG",
+    "RLMT",
+    "LEDA"
+   ],
+   "support": [
+    "PRMG",
+    "BURM",
+    "AIDE",
+    "OCDV",
+    "WFPL",
+    "ETDL"
+   ]
+  },
+  "AI Product Manager": {
+   "group": "Management",
+   "levels": [
+    3,
+    6
+   ],
+   "core": [
+    "PROD",
+    "REQM",
+    "BENM",
+    "BUSA",
+    "RLMT",
+    "CEXP"
+   ],
+   "support": [
+    "FEAS",
+    "PRMG",
+    "DEMG",
+    "AIDE",
+    "SUPP",
+    "INOV"
+   ]
+  },
+  "AI Operations Manager": {
+   "group": "Management",
+   "levels": [
+    4,
+    6
+   ],
+   "core": [
+    "SLMO",
+    "ASUP",
+    "ITOP",
+    "AVMT",
+    "USUP",
+    "PBMG",
+    "MEAS"
+   ],
+   "support": [
+    "ITMG",
+    "CHMG",
+    "SCAD",
+    "CPMG",
+    "PEMT",
+    "BURM"
+   ]
+  },
+  "AI Project Manager": {
+   "group": "Management",
+   "levels": [
+    4,
+    6
+   ],
+   "core": [
+    "PRMG",
+    "PROF",
+    "DEMG",
+    "BURM",
+    "RLMT",
+    "REQM"
+   ],
+   "support": [
+    "BENM",
+    "CHMG",
+    "QUAS",
+    "AIDE",
+    "BPTS"
+   ]
+  },
+  "AI Governance Officer": {
+   "group": "Governance",
+   "levels": [
+    5,
+    7
+   ],
+   "core": [
+    "GOVN",
+    "BURM",
+    "AIDE",
+    "QUMG",
+    "PEDP",
+    "RLMT"
+   ],
+   "support": [
+    "AUDT",
+    "INAS",
+    "ITSP",
+    "SCTY",
+    "KNOW",
+    "MEAS"
+   ]
+  },
+  "AI Compliance Officer": {
+   "group": "Governance",
+   "levels": [
+    3,
+    6
+   ],
+   "core": [
+    "PEDP",
+    "BURM",
+    "AIDE",
+    "AUDT",
+    "ITCM",
+    "SCTY"
+   ],
+   "support": [
+    "GOVN",
+    "QUMG",
+    "SUPP",
+    "INAS",
+    "KNOW",
+    "TMCR"
+   ]
+  },
+  "AI Risk Manager": {
+   "group": "Governance",
+   "levels": [
+    3,
+    7
+   ],
+   "core": [
+    "BURM",
+    "AIDE",
+    "SCTY",
+    "INAS",
+    "MEAS",
+    "RLMT"
+   ],
+   "support": [
+    "AUDT",
+    "PEDP",
+    "QUMG",
+    "SUPP",
+    "GOVN",
+    "CFMG"
+   ]
+  },
+  "AI Auditor": {
+   "group": "Governance",
+   "levels": [
+    3,
+    6
+   ],
+   "core": [
+    "AUDT",
+    "BURM",
+    "QUAS",
+    "AIDE",
+    "PEDP",
+    "TEST"
+   ],
+   "support": [
+    "QUMG",
+    "INAS",
+    "SCTY",
+    "ITCM",
+    "MLNG",
+    "MEAS"
+   ]
+  }
+ },
+ "skills": {
+  "ACIN": {
+   "name": "Accessibility and inclusion",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Responsible AI Officer",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:human-ai-interaction-design",
+    "eng-product-kit:fullstack-delivery"
+   ]
+  },
+  "AIDE": {
+   "name": "Artificial intelligence (AI) and data ethics",
+   "sfia9_levels": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Data Scientist",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-governance-risk-compliance",
+    "eng-product-kit:ai-ethics-impact-assessment"
+   ]
+  },
+  "ANCC": {
+   "name": "Analytical classification and coding",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Data Curation Lead",
+   "plugin_skills": [
+    "eng-product-kit:data-systems-design",
+    "research-methods-kit:measurement-instruments"
+   ]
+  },
+  "ARCH": {
+   "name": "Solution architecture",
+   "sfia9_levels": [
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Architect",
+   "plugin_skills": [
+    "architecture-design-kit:architecture-understanding",
+    "architecture-design-kit:enterprise-architecture"
+   ]
+  },
+  "ASUP": {
+   "name": "Application support",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "target": 5,
+   "target_set_by": "AI Deployment Engineer",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-incident-response",
+    "eng-product-kit:aiops"
+   ]
+  },
+  "AUDT": {
+   "name": "Audit",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 7,
+   "target_set_by": "AI Governance Officer",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-audit-assurance"
+   ]
+  },
+  "AVMT": {
+   "name": "Availability management",
+   "sfia9_levels": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Reliability Engineer",
+   "plugin_skills": [
+    "eng-product-kit:devops-sre"
+   ]
+  },
+  "BENM": {
+   "name": "Benefits management",
+   "sfia9_levels": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Business Analyst",
+   "plugin_skills": [
+    "eng-product-kit:ba-project-management",
+    "ai-leadership-governance-kit:ai-strategy-transformation"
+   ]
+  },
+  "BINT": {
+   "name": "Business intelligence",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "target": 5,
+   "target_set_by": "Data Analyst",
+   "plugin_skills": [
+    "eng-product-kit:data-science-analytics"
+   ]
+  },
+  "BPRE": {
+   "name": "Business process improvement",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 7,
+   "target_set_by": "AI Transformation Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-strategy-transformation",
+    "eng-product-kit:ba-project-management"
+   ]
+  },
+  "BPTS": {
+   "name": "User acceptance testing",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Quality & Evaluation Specialist",
+   "plugin_skills": [
+    "eng-product-kit:ba-project-management"
+   ]
+  },
+  "BURM": {
+   "name": "Risk management",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 7,
+   "target_set_by": "Chief AI Officer (CAIO)",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-governance-risk-compliance"
+   ]
+  },
+  "BUSA": {
+   "name": "Business situation analysis",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Data Scientist",
+   "plugin_skills": [
+    "eng-product-kit:ba-project-management"
+   ]
+  },
+  "CEXP": {
+   "name": "Customer experience",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Human-AI Interaction Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:human-ai-interaction-design",
+    "eng-product-kit:product-design-thinking"
+   ]
+  },
+  "CFMG": {
+   "name": "Configuration management",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Data Engineer",
+   "plugin_skills": [
+    "eng-product-kit:devops-sre"
+   ]
+  },
+  "CHMG": {
+   "name": "Change control",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "MLOps Engineer",
+   "plugin_skills": [
+    "eng-product-kit:devops-sre"
+   ]
+  },
+  "CIPM": {
+   "name": "Organisational change management",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Transformation Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-strategy-transformation"
+   ]
+  },
+  "CNSL": {
+   "name": "Consultancy",
+   "sfia9_levels": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 6,
+   "target_set_by": "AI Advisor",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-strategy-transformation"
+   ]
+  },
+  "COMG": {
+   "name": "Cost management",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Sustainable AI Lead",
+   "plugin_skills": [
+    "eng-product-kit:tech-finance-modeling",
+    "ai-leadership-governance-kit:sustainable-ai"
+   ]
+  },
+  "COPL": {
+   "name": "Continuity management",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Reliability Engineer",
+   "plugin_skills": [
+    "eng-product-kit:infrastructure-operations"
+   ]
+  },
+  "CPMG": {
+   "name": "Capacity management",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Reliability Engineer",
+   "plugin_skills": [
+    "eng-product-kit:infrastructure-operations"
+   ]
+  },
+  "CSMG": {
+   "name": "Customer service support",
+   "sfia9_levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 5,
+   "target_set_by": "AI Service Support Specialist",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-incident-response"
+   ]
+  },
+  "DAAN": {
+   "name": "Data analytics",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 6,
+   "target_set_by": "Data Scientist",
+   "plugin_skills": [
+    "eng-product-kit:data-science-analytics"
+   ]
+  },
+  "DATM": {
+   "name": "Data management",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Data Scientist",
+   "plugin_skills": [
+    "eng-product-kit:data-systems-design"
+   ]
+  },
+  "DATS": {
+   "name": "Data science",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Data Scientist",
+   "plugin_skills": [
+    "eng-product-kit:data-science-analytics"
+   ]
+  },
+  "DBAD": {
+   "name": "Database administration",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "target": 5,
+   "target_set_by": "Data Engineer",
+   "plugin_skills": [
+    "eng-product-kit:data-systems-design"
+   ]
+  },
+  "DEMG": {
+   "name": "Delivery management",
+   "sfia9_levels": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Product Manager",
+   "plugin_skills": [
+    "eng-product-kit:ba-project-management"
+   ]
+  },
+  "DENG": {
+   "name": "Data engineering",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Data Scientist",
+   "plugin_skills": [
+    "eng-product-kit:data-systems-design"
+   ]
+  },
+  "DEPL": {
+   "name": "Deployment",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Data Engineer",
+   "plugin_skills": [
+    "eng-product-kit:devops-sre"
+   ]
+  },
+  "DESN": {
+   "name": "Systems design",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Architect",
+   "plugin_skills": [
+    "architecture-design-kit:architecture-understanding",
+    "eng-product-kit:fullstack-delivery"
+   ]
+  },
+  "DLMG": {
+   "name": "Systems development management",
+   "sfia9_levels": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 6,
+   "target_set_by": "AI Tech Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-workforce-learning",
+    "eng-product-kit:fullstack-delivery"
+   ]
+  },
+  "DTAN": {
+   "name": "Data modelling and design",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "target": 5,
+   "target_set_by": "Data Scientist",
+   "plugin_skills": [
+    "eng-product-kit:data-systems-design"
+   ]
+  },
+  "EMRG": {
+   "name": "Emerging technology monitoring",
+   "sfia9_levels": [
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Researcher",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-strategy-transformation",
+    "eng-product-kit:repo-and-model-research"
+   ]
+  },
+  "ETDL": {
+   "name": "Learning delivery",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "target": 5,
+   "target_set_by": "AI Service Support Specialist",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-workforce-learning"
+   ]
+  },
+  "FEAS": {
+   "name": "Feasibility assessment",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Business Analyst",
+   "plugin_skills": [
+    "eng-product-kit:ba-project-management",
+    "eng-product-kit:tech-finance-modeling"
+   ]
+  },
+  "GOVN": {
+   "name": "Governance",
+   "sfia9_levels": [
+    6,
+    7
+   ],
+   "target": 7,
+   "target_set_by": "Chief AI Officer (CAIO)",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-governance-risk-compliance"
+   ]
+  },
+  "HCEV": {
+   "name": "User experience design",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Human-AI Interaction Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:human-ai-interaction-design"
+   ]
+  },
+  "IAMT": {
+   "name": "Identity and access management",
+   "sfia9_levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Platform Engineer",
+   "plugin_skills": [
+    "eng-product-kit:infrastructure-operations",
+    "eng-product-kit:secure-engineering"
+   ]
+  },
+  "IFDN": {
+   "name": "Infrastructure design",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Architect",
+   "plugin_skills": [
+    "eng-product-kit:infrastructure-operations"
+   ]
+  },
+  "INAS": {
+   "name": "Information assurance",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 7,
+   "target_set_by": "AI Governance Officer",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-governance-risk-compliance",
+    "eng-product-kit:secure-engineering"
+   ]
+  },
+  "INOV": {
+   "name": "Innovation management",
+   "sfia9_levels": [
+    5,
+    6,
+    7
+   ],
+   "target": 7,
+   "target_set_by": "AI Transformation Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-strategy-transformation"
+   ]
+  },
+  "IRMG": {
+   "name": "Information management",
+   "sfia9_levels": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 6,
+   "target_set_by": "Data Curation Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-governance-risk-compliance",
+    "eng-product-kit:data-systems-design"
+   ]
+  },
+  "ITCM": {
+   "name": "Contract management",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 6,
+   "target_set_by": "AI Compliance Officer",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-governance-risk-compliance"
+   ]
+  },
+  "ITMG": {
+   "name": "Technology service management",
+   "sfia9_levels": [
+    5,
+    6,
+    7
+   ],
+   "target": 6,
+   "target_set_by": "AI Operations Manager",
+   "plugin_skills": [
+    "eng-product-kit:infrastructure-operations"
+   ]
+  },
+  "ITOP": {
+   "name": "Infrastructure operations",
+   "sfia9_levels": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "target": 5,
+   "target_set_by": "Data Engineer",
+   "plugin_skills": [
+    "eng-product-kit:infrastructure-operations"
+   ]
+  },
+  "ITSP": {
+   "name": "Strategic planning",
+   "sfia9_levels": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 7,
+   "target_set_by": "AI Transformation Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-strategy-transformation"
+   ]
+  },
+  "KNOW": {
+   "name": "Knowledge management",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 7,
+   "target_set_by": "AI Governance Officer",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-workforce-learning",
+    "ai-leadership-governance-kit:ai-governance-risk-compliance"
+   ]
+  },
+  "LEDA": {
+   "name": "Competency assessment",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Educator",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-workforce-learning"
+   ]
+  },
+  "MEAS": {
+   "name": "Measurement",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Data Scientist",
+   "plugin_skills": [
+    "eng-product-kit:mlops-llmops",
+    "research-methods-kit:statistical-analysis-plan"
+   ]
+  },
+  "METL": {
+   "name": "Methods and tools",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Engineer",
+   "plugin_skills": [
+    "eng-product-kit:mlops-llmops"
+   ]
+  },
+  "MLNG": {
+   "name": "Machine learning",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Data Scientist",
+   "plugin_skills": [
+    "eng-product-kit:mlops-llmops"
+   ]
+  },
+  "NFTS": {
+   "name": "Non-functional testing",
+   "sfia9_levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Quality & Evaluation Specialist",
+   "plugin_skills": [
+    "eng-product-kit:non-functional-testing"
+   ]
+  },
+  "NUAN": {
+   "name": "Numerical analysis",
+   "sfia9_levels": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 6,
+   "target_set_by": "AI Researcher",
+   "plugin_skills": [
+    "eng-product-kit:data-science-analytics"
+   ]
+  },
+  "OCDV": {
+   "name": "Organisational capability development",
+   "sfia9_levels": [
+    5,
+    6,
+    7
+   ],
+   "target": 7,
+   "target_set_by": "AI Transformation Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-strategy-transformation"
+   ]
+  },
+  "OCEN": {
+   "name": "Organisational change enablement",
+   "sfia9_levels": [
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Business Analyst",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-strategy-transformation"
+   ]
+  },
+  "ORDI": {
+   "name": "Organisation design and implementation",
+   "sfia9_levels": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 7,
+   "target_set_by": "AI Transformation Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-strategy-transformation",
+    "eng-product-kit:tech-org-roles"
+   ]
+  },
+  "PBMG": {
+   "name": "Problem management",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "target": 5,
+   "target_set_by": "AI Reliability Engineer",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-incident-response",
+    "eng-product-kit:aiops"
+   ]
+  },
+  "PDSV": {
+   "name": "Professional development",
+   "sfia9_levels": [
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Educator",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-workforce-learning"
+   ]
+  },
+  "PEDP": {
+   "name": "Information and data compliance",
+   "sfia9_levels": [
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Data Curation Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-governance-risk-compliance",
+    "eng-product-kit:secure-engineering"
+   ]
+  },
+  "PEMT": {
+   "name": "Performance management",
+   "sfia9_levels": [
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Manager",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-workforce-learning"
+   ]
+  },
+  "PENT": {
+   "name": "Penetration testing",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Security Specialist",
+   "plugin_skills": [
+    "eng-product-kit:secure-engineering"
+   ]
+  },
+  "PGMG": {
+   "name": "Programme management",
+   "sfia9_levels": [
+    6,
+    7
+   ],
+   "target": 7,
+   "target_set_by": "AI Transformation Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-strategy-transformation"
+   ]
+  },
+  "POMG": {
+   "name": "Portfolio management",
+   "sfia9_levels": [
+    5,
+    6,
+    7
+   ],
+   "target": 7,
+   "target_set_by": "AI Transformation Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-strategy-transformation"
+   ]
+  },
+  "PRMG": {
+   "name": "Project management",
+   "sfia9_levels": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 6,
+   "target_set_by": "AI Manager",
+   "plugin_skills": [
+    "eng-product-kit:ba-project-management"
+   ]
+  },
+  "PROD": {
+   "name": "Product management",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Business Analyst",
+   "plugin_skills": [
+    "eng-product-kit:product-design-thinking"
+   ]
+  },
+  "PROF": {
+   "name": "Portfolio, programme and project support",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Project Manager",
+   "plugin_skills": [
+    "eng-product-kit:ba-project-management"
+   ]
+  },
+  "PROG": {
+   "name": "Programming/software development",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Engineer",
+   "plugin_skills": [
+    "eng-product-kit:fullstack-delivery"
+   ]
+  },
+  "QUAS": {
+   "name": "Quality assurance",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Quality & Evaluation Specialist",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-audit-assurance",
+    "eng-product-kit:non-functional-testing"
+   ]
+  },
+  "QUMG": {
+   "name": "Quality management",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 7,
+   "target_set_by": "AI Governance Officer",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-governance-risk-compliance",
+    "ai-leadership-governance-kit:ai-audit-assurance"
+   ]
+  },
+  "RELM": {
+   "name": "Release management",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "MLOps Engineer",
+   "plugin_skills": [
+    "eng-product-kit:devops-sre"
+   ]
+  },
+  "REQM": {
+   "name": "Requirements definition and management",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Data Analyst",
+   "plugin_skills": [
+    "eng-product-kit:ba-project-management"
+   ]
+  },
+  "RESC": {
+   "name": "Resourcing",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Manager",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-workforce-learning"
+   ]
+  },
+  "RLMT": {
+   "name": "Stakeholder relationship management",
+   "sfia9_levels": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 7,
+   "target_set_by": "AI Transformation Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-strategy-transformation"
+   ]
+  },
+  "RSCH": {
+   "name": "Formal research",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Data Scientist",
+   "plugin_skills": [
+    "research-methods-kit:research-project-lifecycle"
+   ]
+  },
+  "SCAD": {
+   "name": "Security operations",
+   "sfia9_levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Incident Response & Reporting Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-incident-response",
+    "eng-product-kit:secure-engineering"
+   ]
+  },
+  "SCTY": {
+   "name": "Information security",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 7,
+   "target_set_by": "Chief AI Officer (CAIO)",
+   "plugin_skills": [
+    "eng-product-kit:secure-engineering"
+   ]
+  },
+  "SFAS": {
+   "name": "Safety assessment",
+   "sfia9_levels": [
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Safety Specialist",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-safety-engineering"
+   ]
+  },
+  "SFEN": {
+   "name": "Safety engineering",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Researcher",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-safety-engineering"
+   ]
+  },
+  "SINT": {
+   "name": "Systems integration and build",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Data Engineer",
+   "plugin_skills": [
+    "eng-product-kit:fullstack-delivery"
+   ]
+  },
+  "SLEN": {
+   "name": "Systems and software lifecycle engineering",
+   "sfia9_levels": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 6,
+   "target_set_by": "AI Engineer",
+   "plugin_skills": [
+    "eng-product-kit:mlops-llmops",
+    "eng-product-kit:devops-sre"
+   ]
+  },
+  "SLMO": {
+   "name": "Service level management",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 6,
+   "target_set_by": "AI Platform Engineer",
+   "plugin_skills": [
+    "eng-product-kit:infrastructure-operations"
+   ]
+  },
+  "STPL": {
+   "name": "Enterprise and business architecture",
+   "sfia9_levels": [
+    5,
+    6,
+    7
+   ],
+   "target": 6,
+   "target_set_by": "AI Architect",
+   "plugin_skills": [
+    "architecture-design-kit:architecture-understanding",
+    "architecture-design-kit:enterprise-architecture"
+   ]
+  },
+  "SUPP": {
+   "name": "Supplier management",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "target": 7,
+   "target_set_by": "AI Risk Manager",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-governance-risk-compliance"
+   ]
+  },
+  "SUST": {
+   "name": "Sustainability",
+   "sfia9_levels": [
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Architect",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:sustainable-ai"
+   ]
+  },
+  "SWDN": {
+   "name": "Software design",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Engineer",
+   "plugin_skills": [
+    "eng-product-kit:fullstack-delivery"
+   ]
+  },
+  "TECH": {
+   "name": "Specialist advice",
+   "sfia9_levels": [
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Educator",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-strategy-transformation"
+   ]
+  },
+  "TEST": {
+   "name": "Functional testing",
+   "sfia9_levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Data Scientist",
+   "plugin_skills": [
+    "eng-product-kit:non-functional-testing"
+   ]
+  },
+  "THIN": {
+   "name": "Threat intelligence",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Security Specialist",
+   "plugin_skills": [
+    "eng-product-kit:secure-engineering"
+   ]
+  },
+  "TMCR": {
+   "name": "Learning design and development",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "target": 5,
+   "target_set_by": "AI Educator",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-workforce-learning"
+   ]
+  },
+  "UNAN": {
+   "name": "User experience analysis",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "target": 5,
+   "target_set_by": "AI Product Designer",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:human-ai-interaction-design"
+   ]
+  },
+  "USEV": {
+   "name": "User experience evaluation",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "Human-AI Interaction Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:human-ai-interaction-design"
+   ]
+  },
+  "USUP": {
+   "name": "Incident management",
+   "sfia9_levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Incident Response & Reporting Lead",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-incident-response"
+   ]
+  },
+  "VISL": {
+   "name": "Data visualisation",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "target": 5,
+   "target_set_by": "Data Scientist",
+   "plugin_skills": [
+    "eng-product-kit:data-science-analytics"
+   ]
+  },
+  "VUAS": {
+   "name": "Vulnerability assessment",
+   "sfia9_levels": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "target": 5,
+   "target_set_by": "AI Security Specialist",
+   "plugin_skills": [
+    "eng-product-kit:secure-engineering"
+   ]
+  },
+  "WFPL": {
+   "name": "Workforce planning",
+   "sfia9_levels": [
+    4,
+    5,
+    6
+   ],
+   "target": 6,
+   "target_set_by": "AI Manager",
+   "plugin_skills": [
+    "ai-leadership-governance-kit:ai-workforce-learning",
+    "eng-product-kit:tech-org-roles"
+   ]
+  }
+ }
+}

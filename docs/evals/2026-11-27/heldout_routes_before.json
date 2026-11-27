@@ -1,0 +1,122 @@
+[
+ {
+  "id": "h01",
+  "skill": "claim-verification",
+  "runner_up": "vn-document-format"
+ },
+ {
+  "id": "h02",
+  "skill": "systematic-review-workflow",
+  "runner_up": "research-quality-appraisal"
+ },
+ {
+  "id": "h03",
+  "skill": "literature-network-map",
+  "runner_up": "systematic-review-workflow"
+ },
+ {
+  "id": "h04",
+  "skill": "diagram-design",
+  "runner_up": "systematic-review-workflow"
+ },
+ {
+  "id": "h05",
+  "skill": "architecture-diagram",
+  "runner_up": "mlops-llmops"
+ },
+ {
+  "id": "h06",
+  "skill": "enterprise-architecture",
+  "runner_up": "architecture-understanding"
+ },
+ {
+  "id": "h07",
+  "skill": "research-quality-appraisal",
+  "runner_up": "fulltext-retrieval"
+ },
+ {
+  "id": "h08",
+  "skill": "codebase-onboarding",
+  "runner_up": "architecture-understanding"
+ },
+ {
+  "id": "h09",
+  "skill": "fulltext-retrieval",
+  "runner_up": "systematic-review-workflow"
+ },
+ {
+  "id": "h10",
+  "skill": "statistical-analysis-plan",
+  "runner_up": "data-science-analytics"
+ },
+ {
+  "id": "h11",
+  "skill": "scientific-visual-design",
+  "runner_up": "diagram-design"
+ },
+ {
+  "id": "h12",
+  "skill": "ai-incident-response",
+  "runner_up": "ai-safety-engineering"
+ },
+ {
+  "id": "h13",
+  "skill": "research-ethics-protocol",
+  "runner_up": "qualitative-methods"
+ },
+ {
+  "id": "h14",
+  "skill": "human-ai-interaction-design",
+  "runner_up": "ai-safety-engineering"
+ },
+ {
+  "id": "h15",
+  "skill": "data-science-analytics",
+  "runner_up": "statistical-analysis-plan"
+ },
+ {
+  "id": "h16",
+  "skill": "ai-governance-risk-compliance",
+  "runner_up": "vn-legal-policy-research"
+ },
+ {
+  "id": "h17",
+  "skill": "qualitative-methods",
+  "runner_up": "sample-size-calculation"
+ },
+ {
+  "id": "h18",
+  "skill": "ai-ethics-impact-assessment",
+  "runner_up": "ai-safety-engineering"
+ },
+ {
+  "id": "h19",
+  "skill": "ba-project-management",
+  "runner_up": "product-design-thinking"
+ },
+ {
+  "id": "h20",
+  "skill": "non-functional-testing",
+  "runner_up": "devops-sre"
+ },
+ {
+  "id": "h21",
+  "skill": "ai-strategy-transformation",
+  "runner_up": "ai-workforce-learning"
+ },
+ {
+  "id": "h22",
+  "skill": "vn-document-format",
+  "runner_up": "vn-legal-policy-research"
+ },
+ {
+  "id": "h23",
+  "skill": "repo-and-model-research",
+  "runner_up": "tech-stack-selection"
+ },
+ {
+  "id": "h24",
+  "skill": "study-design-selection",
+  "runner_up": "statistical-analysis-plan"
+ }
+]

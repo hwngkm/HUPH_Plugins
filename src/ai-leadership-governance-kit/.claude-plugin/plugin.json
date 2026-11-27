@@ -1,0 +1,21 @@
+{
+  "name": "ai-leadership-governance-kit",
+  "version": "0.1.8",
+  "description": "Top-level AI leadership skills mapped to the SFIA 9 skills of the 37 CWA 18398 AI role profiles: AI strategy and transformation, governance, risk and compliance (VN AI law, EU AI Act, ISO/IEC 42001), audit and assurance, AI safety engineering, human-AI interaction, AI incident response and reporting, AI workforce and literacy, sustainable AI.",
+  "author": {
+    "name": "hwngkm"
+  },
+  "keywords": [
+    "ai-governance",
+    "ai-risk",
+    "ai-audit",
+    "ai-safety",
+    "ai-strategy",
+    "human-ai-interaction",
+    "incident-response",
+    "ai-literacy",
+    "sustainability",
+    "sfia",
+    "cwa-18398"
+  ]
+}

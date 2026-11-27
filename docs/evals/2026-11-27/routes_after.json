@@ -1,0 +1,242 @@
+[
+ {
+  "id": "c01",
+  "skill": "claim-verification",
+  "runner_up": "literature-network-map"
+ },
+ {
+  "id": "c02",
+  "skill": "literature-network-map",
+  "runner_up": "claim-verification"
+ },
+ {
+  "id": "c03",
+  "skill": "research-quality-appraisal",
+  "runner_up": "fulltext-retrieval"
+ },
+ {
+  "id": "c04",
+  "skill": "systematic-review-workflow",
+  "runner_up": "research-quality-appraisal"
+ },
+ {
+  "id": "c05",
+  "skill": "fulltext-retrieval",
+  "runner_up": "research-quality-appraisal"
+ },
+ {
+  "id": "c06",
+  "skill": "fulltext-retrieval",
+  "runner_up": "none"
+ },
+ {
+  "id": "c07",
+  "skill": "statistical-analysis-plan",
+  "runner_up": "data-science-analytics"
+ },
+ {
+  "id": "c08",
+  "skill": "data-science-analytics",
+  "runner_up": "fullstack-delivery"
+ },
+ {
+  "id": "c09",
+  "skill": "statistical-analysis-plan",
+  "runner_up": "research-ethics-protocol"
+ },
+ {
+  "id": "c10",
+  "skill": "diagram-design",
+  "runner_up": "systematic-review-workflow"
+ },
+ {
+  "id": "c11",
+  "skill": "architecture-diagram",
+  "runner_up": "diagram-design"
+ },
+ {
+  "id": "c12",
+  "skill": "architecture-understanding",
+  "runner_up": "codebase-onboarding"
+ },
+ {
+  "id": "c13",
+  "skill": "enterprise-architecture",
+  "runner_up": "tech-stack-selection"
+ },
+ {
+  "id": "c14",
+  "skill": "diagram-import",
+  "runner_up": "diagram-design"
+ },
+ {
+  "id": "c15",
+  "skill": "humanizer-vi",
+  "runner_up": "vn-output-hygiene"
+ },
+ {
+  "id": "c16",
+  "skill": "van-khoa-hoc-tieng-viet-tu-nhien",
+  "runner_up": "humanizer-vi"
+ },
+ {
+  "id": "c17",
+  "skill": "ai-strategy-transformation",
+  "runner_up": "tech-finance-modeling"
+ },
+ {
+  "id": "c18",
+  "skill": "research-ethics-protocol",
+  "runner_up": "qualitative-methods"
+ },
+ {
+  "id": "c19",
+  "skill": "research-question-design",
+  "runner_up": "study-design-selection"
+ },
+ {
+  "id": "c20",
+  "skill": "van-khoa-hoc-tieng-viet-tu-nhien",
+  "runner_up": "research-question-design"
+ },
+ {
+  "id": "c21",
+  "skill": "ai-governance-risk-compliance",
+  "runner_up": "vn-legal-policy-research"
+ },
+ {
+  "id": "c22",
+  "skill": "ai-ethics-impact-assessment",
+  "runner_up": "human-ai-interaction-design"
+ },
+ {
+  "id": "c23",
+  "skill": "secure-engineering",
+  "runner_up": "agent-harness-design"
+ },
+ {
+  "id": "c24",
+  "skill": "secure-engineering",
+  "runner_up": "vn-legal-policy-research"
+ },
+ {
+  "id": "c25",
+  "skill": "slide-infographic-vi",
+  "runner_up": "slide-template-adapter"
+ },
+ {
+  "id": "c26",
+  "skill": "slide-template-adapter",
+  "runner_up": "slide-infographic-vi"
+ },
+ {
+  "id": "c27",
+  "skill": "scientific-visual-design",
+  "runner_up": "none"
+ },
+ {
+  "id": "c28",
+  "skill": "infrastructure-operations",
+  "runner_up": "devops-sre"
+ },
+ {
+  "id": "c29",
+  "skill": "phan-bien-doc-lap-slide",
+  "runner_up": "claim-verification"
+ },
+ {
+  "id": "c30",
+  "skill": "pipeline-status-map",
+  "runner_up": "devops-sre"
+ },
+ {
+  "id": "c31",
+  "skill": "study-design-selection",
+  "runner_up": "research-question-design"
+ },
+ {
+  "id": "c32",
+  "skill": "sample-size-calculation",
+  "runner_up": "none"
+ },
+ {
+  "id": "c33",
+  "skill": "measurement-instruments",
+  "runner_up": "statistical-analysis-plan"
+ },
+ {
+  "id": "c34",
+  "skill": "qualitative-methods",
+  "runner_up": "none"
+ },
+ {
+  "id": "c35",
+  "skill": "ponytail-vi",
+  "runner_up": "qualitative-methods"
+ },
+ {
+  "id": "c36",
+  "skill": "vn-legal-policy-research",
+  "runner_up": "none"
+ },
+ {
+  "id": "c37",
+  "skill": "vn-document-format",
+  "runner_up": "none"
+ },
+ {
+  "id": "c38",
+  "skill": "vn-document-format",
+  "runner_up": "claim-verification"
+ },
+ {
+  "id": "c39",
+  "skill": "vn-output-hygiene",
+  "runner_up": "none"
+ },
+ {
+  "id": "c40",
+  "skill": "research-manuscript-orchestrator",
+  "runner_up": "van-khoa-hoc-tieng-viet-tu-nhien"
+ },
+ {
+  "id": "c41",
+  "skill": "prompt-engineering",
+  "runner_up": "mlops-llmops"
+ },
+ {
+  "id": "c42",
+  "skill": "agent-harness-design",
+  "runner_up": "none"
+ },
+ {
+  "id": "c43",
+  "skill": "repo-and-model-research",
+  "runner_up": "none"
+ },
+ {
+  "id": "c44",
+  "skill": "tech-stack-selection",
+  "runner_up": "repo-and-model-research"
+ },
+ {
+  "id": "c45",
+  "skill": "fullstack-delivery",
+  "runner_up": "devops-sre"
+ },
+ {
+  "id": "c46",
+  "skill": "ai-incident-response",
+  "runner_up": "vn-legal-policy-research"
+ },
+ {
+  "id": "c47",
+  "skill": "ai-safety-engineering",
+  "runner_up": "ai-ethics-impact-assessment"
+ },
+ {
+  "id": "c48",
+  "skill": "research-project-lifecycle",
+  "runner_up": "research-question-design"
+ }
+]

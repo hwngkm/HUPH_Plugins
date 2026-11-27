@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+/*
+VOICE   quiet, exact, a private observatory for one literature set
+IDEA    papers are bodies in a dark room: size is attention, colour is family, threads are citations
+PICTURE the 3D map fills the screen; glass panels float over it and never cover the centre
+COLOUR  smoky aubergine graphite, pearl text, desaturated jewel tones for clusters, warm pearl for citation flow
+TYPE    no web fonts are loaded (no request leaves the page except the optional --lib CDN); Cormorant Garamond and Manrope are used if installed locally, else Georgia and the system sans; tabular figures
+*/
+:root{
+  --bg0:#0d0b11;--bg1:#1a1622;--ink:#ece7f1;--muted:#a59fb3;--faint:#a39cb2;
+  --glass:rgba(28,24,37,.62);--glass2:rgba(40,35,52,.72);--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --pearl:#f2e9d8;--jade:#7cd1b8;--lapis:#8fa6f2;--rose:#f0a3b8;--amethyst:#c3a3f0;--sand:#e3c98f;--aqua:#79c7e3;--coral:#f2a585;--sage:#a9cf8f;
+  --r:18px;--sans:'Manrope','Be Vietnam Pro','Segoe UI',system-ui,sans-serif;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(120% 90% at 55% 45%,var(--bg1) 0%,var(--bg0) 62%,#08070b 100%);color:var(--ink);font:15px/1.5 var(--sans);font-feature-settings:"tnum" 1}
+#stage,#labels{position:fixed;inset:0}
+@media (min-width:1100px){#stage,#labels{left:330px}}
+.veil{position:fixed;inset:0;pointer-events:none;background:radial-gradient(80% 70% at 50% 50%,transparent 55%,rgba(5,4,8,.55) 100%)}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 20px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05)}
+header{position:fixed;left:28px;top:22px;max-width:min(640px,calc(100vw - 56px));pointer-events:none}
+header .eyebrow{color:var(--muted);font-size:13px;margin:0 0 2px}
+header h1{font:600 clamp(28px,3.2vw,44px)/1.05 var(--serif);margin:0;letter-spacing:.2px;text-wrap:balance}
+header .sub{color:var(--muted);font-size:13px;margin:8px 0 0}
+.kpis{position:fixed;right:24px;top:22px;display:flex;gap:10px}
+.kpi{padding:10px 14px;min-width:96px}
+.kpi b{display:block;font:600 24px/1.1 var(--sans)}
+.kpi span{color:var(--muted);font-size:12px}
+#controls{position:fixed;left:24px;top:150px;width:280px;max-height:calc(100vh - 250px);overflow:auto;padding:16px 16px 12px;scrollbar-width:thin}
+#controls h2{font:500 13px/1 var(--sans);color:var(--muted);margin:14px 0 8px}
+#controls h2:first-child{margin-top:0}
+.search{position:relative}
+.search input{width:100%;height:40px;border-radius:12px;border:1px solid var(--line2);background:rgba(10,8,14,.5);color:var(--ink);padding:0 12px;font:15px var(--sans);outline:none}
+.search input:focus{border-color:var(--pearl);box-shadow:0 0 0 3px rgba(242,233,216,.12)}
+#results{position:absolute;left:0;right:0;top:44px;z-index:5;display:none;padding:6px;max-height:260px;overflow:auto}
+#results button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:8px 10px;border-radius:10px;font:14px/1.35 var(--sans);cursor:pointer}
+#results button:hover,#results button:focus{background:rgba(255,255,255,.07);outline:none}
+.toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:4px 8px;margin:2px 0;border-radius:10px;border:0;background:none;color:var(--ink);font:14px var(--sans);cursor:pointer;text-align:left}
+.toggle:hover{background:rgba(255,255,255,.05)}
+.toggle:focus-visible,.seg button:focus-visible,.dock button:focus-visible,.chip:focus-visible{outline:2px solid var(--pearl);outline-offset:2px}
+.toggle .sw{flex:none;width:30px;height:18px;border-radius:9px;background:rgba(255,255,255,.12);position:relative;transition:background .2s}
+.toggle .sw:after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#cfc8da;transition:transform .2s}
+.toggle[aria-pressed=true] .sw{background:rgba(242,233,216,.35)}
+.toggle[aria-pressed=true] .sw:after{transform:translateX(12px);background:var(--pearl)}
+.toggle .ln{flex:none;width:26px;height:10px;margin-left:auto}
+.seg{display:flex;padding:3px;border-radius:12px;background:rgba(10,8,14,.5);border:1px solid var(--line)}
+.seg button{flex:1;height:32px;border:0;border-radius:9px;background:none;color:var(--muted);font:500 13px var(--sans);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--glass2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+select{width:100%;height:38px;border-radius:12px;border:1px solid var(--line2);background:rgba(10,8,14,.5);color:var(--ink);padding:0 10px;font:14px var(--sans)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);border-radius:999px;padding:5px 10px 5px 8px;font:13px/1.2 var(--sans);cursor:pointer;text-align:left}
+.chip i{width:9px;height:9px;border-radius:50%;flex:none}
+.chip[aria-pressed=true]{border-color:var(--pearl);background:rgba(242,233,216,.08)}
+.legend-note{color:var(--faint);font-size:12px;margin:10px 0 0}
+#drawer{position:fixed;right:24px;top:112px;bottom:92px;width:380px;padding:22px 22px 18px;overflow:auto;transform:translateX(calc(100% + 40px));transition:transform .45s cubic-bezier(.2,.8,.2,1);scrollbar-width:thin}
+#drawer.open{transform:none}
+#drawer .close{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);font:18px var(--sans);cursor:pointer}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.pill i{width:8px;height:8px;border-radius:50%}
+#drawer h3{font:600 24px/1.15 var(--serif);margin:12px 0 6px;text-wrap:balance}
+#drawer .by{color:var(--muted);font-size:14px;margin:0 0 12px}
+#drawer .tldr{font-size:14px;color:#d7d0e0;border-left:2px solid var(--line2);padding-left:12px;margin:0 0 16px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.metric{padding:12px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.metric b{display:block;font:600 22px/1.1 var(--sans)}
+.metric span{color:var(--muted);font-size:12px}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--lapis),var(--jade))}
+.warn{color:var(--rose);font-weight:600}
+#drawer h4{font:500 13px var(--sans);color:var(--muted);margin:16px 0 6px}
+.rel{display:block;width:100%;text-align:left;background:none;border:0;border-radius:10px;color:var(--ink);padding:7px 8px;font:14px/1.35 var(--sans);cursor:pointer}
+.rel:hover{background:rgba(255,255,255,.06)}
+.rel small{color:var(--faint)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+.links a{color:var(--pearl);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font-size:13px}
+.links a:hover{background:rgba(242,233,216,.08)}
+.dock{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px}
+.dock button{height:40px;padding:0 16px;border-radius:12px;border:0;background:none;color:var(--ink);font:500 14px var(--sans);cursor:pointer;white-space:nowrap}
+.dock button:hover{background:rgba(255,255,255,.06)}
+.dock button[aria-pressed=true]{background:var(--glass2);box-shadow:inset 0 0 0 1px var(--line2)}
+.dock .hint{color:var(--faint);font-size:12px;padding:0 10px 0 6px;white-space:nowrap}
+#labels{pointer-events:none;overflow:hidden}
+.lab{position:absolute;transform:translate(10px,-50%);white-space:nowrap;font:500 12px/1 var(--sans);color:var(--ink);text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9);will-change:transform,opacity}
+.lab em{font-style:normal;color:var(--muted);margin-right:4px}
+.lab.big{font:600 15px/1 var(--serif);font-size:16px}
+#tip{position:fixed;pointer-events:none;display:none;max-width:340px;padding:10px 12px;font-size:13px;z-index:20}
+#tip b{display:block;font:600 16px/1.2 var(--serif);margin-bottom:2px}
+.foot{position:fixed;right:24px;bottom:30px;color:var(--faint);font-size:12px;max-width:300px;text-align:right}
+#nogl{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center}
+.panel-toggle{display:none}
+@media (max-width:900px){
+  .kpis{display:none}
+  header{left:16px;top:14px}
+  #controls{left:12px;right:12px;width:auto;top:auto;bottom:80px;max-height:48vh;display:none}
+  #controls.show{display:block}
+  .panel-toggle{display:inline-block}
+  #drawer{left:12px;right:12px;width:auto;top:auto;bottom:80px;max-height:60vh;transform:translateY(calc(100% + 120px))}
+  #drawer.open{transform:none}
+  .dock{left:12px;right:12px;transform:none;justify-content:space-between;overflow-x:auto}
+  .dock .hint,.foot{display:none}
+}
+@media (prefers-reduced-motion:reduce){#drawer{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Bản đồ trích dẫn ba chiều"></div>
+<div class="veil"></div>
+<div id="labels"></div>
+
+<header>
+  <p class="eyebrow">Bản đồ trích dẫn ba chiều</p>
+  <h1 id="title">__TITLE__</h1>
+  <p class="sub" id="sub"></p>
+</header>
+
+<section class="kpis" aria-label="Tóm tắt">
+  <div class="kpi glass"><b id="k1"></b><span>tài liệu khớp</span></div>
+  <div class="kpi glass"><b id="k2"></b><span>bài trên bản đồ</span></div>
+  <div class="kpi glass"><b id="k3"></b><span>liên kết</span></div>
+  <div class="kpi glass"><b id="k4"></b><span>cụm chủ đề</span></div>
+</section>
+
+<aside id="controls" class="glass" aria-label="Điều khiển">
+  <h2>Tìm bài</h2>
+  <div class="search"><input id="q" type="search" placeholder="Tên bài, tác giả hoặc số tài liệu" autocomplete="off" aria-label="Tìm bài"><div id="results" class="glass" role="listbox"></div></div>
+  <h2>Liên kết</h2>
+  <div id="edgeToggles"></div>
+  <h2>Hiện bài</h2>
+  <div id="roleToggles"></div>
+  <h2>Bố cục</h2>
+  <div class="seg" id="layoutSeg"><button data-v="net" aria-pressed="true">Mạng lưới</button><button data-v="time" aria-pressed="false">Dòng thời gian</button></div>
+  <h2>Cỡ nút theo</h2>
+  <select id="size" aria-label="Cỡ nút theo">
+    <option value="cited_by">Tổng trích dẫn (OpenAlex)</option>
+    <option value="local_in_seeds">Trích dẫn trong danh mục</option>
+    <option value="fwci">FWCI</option>
+    <option value="rcr">RCR (NIH iCite)</option>
+    <option value="s2_influential">Trích dẫn ảnh hưởng (Semantic Scholar)</option>
+    <option value="cites_per_year">Trích dẫn mỗi năm (đà tăng)</option>
+  </select>
+  <h2>Màu theo</h2>
+  <div class="seg" id="colorSeg"><button data-v="cluster" aria-pressed="true">Cụm</button><button data-v="year" aria-pressed="false">Năm</button><button data-v="role" aria-pressed="false">Vai trò</button></div>
+  <h2 id="legendTitle">Cụm chủ đề</h2>
+  <div class="chips" id="legend"></div>
+  <p class="legend-note" id="legendNote"></p>
+</aside>
+
+<aside id="drawer" class="glass" aria-live="polite"><button class="close" id="close" aria-label="Đóng">&#215;</button><div id="detail"></div></aside>
+
+<nav class="dock glass" aria-label="Thao tác">
+  <button class="panel-toggle" id="panelBtn" aria-pressed="false">Bảng điều khiển</button>
+  <button id="rotBtn" aria-pressed="true">Tự xoay</button>
+  <button id="fitBtn">Toàn cảnh</button>
+  <button id="flowBtn" aria-pressed="true">Dòng trích dẫn</button>
+  <span class="hint">Kéo để xoay, chuột phải để dịch, cuộn để phóng, bấm vào bài để xem chi tiết</span>
+</nav>
+<p class="foot" id="foot"></p>
+<div id="tip" class="glass"></div>
+<div id="nogl"><div class="glass" style="padding:28px;max-width:460px"><h2 style="font:600 26px var(--serif);margin:0 0 8px">Trình duyệt chưa bật WebGL</h2><p style="color:var(--muted)">Bản đồ ba chiều cần WebGL. Mở bằng Chrome, Edge hoặc Firefox bản mới, hoặc dùng bản hai chiều network.html đi kèm.</p></div></div>
+
+<script>__LIB__</script>
+<script>
+{
+const NET = __DATA__;
+const M = NET.meta;
+const CL = ["#7cd1b8","#8fa6f2","#f0a3b8","#c3a3f0","#e3c98f","#79c7e3","#f2a585","#a9cf8f"];
+const ROLE = {"seed":"#f2e9d8","top-cited":"#f0a3b8","top-citing":"#7cd1b8","co-author":"#c3a6f0"};
+const ROLE_NAME = {"seed":"Trong danh mục","top-cited":"Gợi ý: được trích nhiều","top-citing":"Gợi ý: bài mới trích nhiều","co-author":"Gợi ý: cùng nhóm tác giả"};
+const EDGE = {
+  cites:{name:"Trích dẫn trực tiếp",color:"#e9dcc4",on:true},
+  cocitation:{name:"Thường được trích cùng nhau",color:"#f0a3b8",on:false},
+  coupling:{name:"Dùng chung tài liệu tham khảo",color:"#8fa6f2",on:false},
+  similar:{name:"Nội dung tương đồng",color:"#7cd1b8",on:false}
+};
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = (v,d=0) => v==null ? "không có" : Number(v).toLocaleString("vi-VN",{maximumFractionDigits:d});
+const VNF = new Set("Nguyễn Trần Lê Phạm Hoàng Huỳnh Phan Vũ Võ Đặng Bùi Đỗ Hồ Ngô Dương Lý Cao Lâm Quản Đinh Trịnh Mai Tô Hà Đào Lương Trương Đoàn Vương Châu Thái Tạ Kiều".split(" "));
+const surname = s => { s=(s||"").trim(); if(!s) return ""; const w=s.split(/\s+/); if(w.length===1||w.length>4||/organi[sz]ation|ministry|institute|council|group|consortium|association|bộ |viện|tổ chức|world health|sở y tế|trung tâm/i.test(s)) return s.length>26?s.slice(0,25).trimEnd()+".":s; if(VNF.has(w[0])&&/[^\x00-\x7f]/.test(s)) return w[0]; return w[w.length-1]; };
+const shortName = n => { const a=surname(n.first_author) || (n.title||"").split(/\s+/).slice(0,3).join(" "); return `${a} ${n.year||""}`.trim(); };
+
+const nodes = NET.nodes.map(n => ({...n, x:n.x3, y:n.y3, z:n.z3}));
+const deg = {}; NET.edges.forEach(e => { deg[e.source] = (deg[e.source]||0) + 1; deg[e.target] = (deg[e.target]||0) + 1; });
+nodes.forEach(n => { if (!deg[n.id]) { n.fx = n.x; n.fy = n.y; n.fz = n.z; n.isolated = true; } });
+const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+const links = NET.edges.map(e => ({...e}));
+const nbr = {}; nodes.forEach(n => nbr[n.id] = new Set());
+links.forEach(l => { nbr[l.source].add(l.target); nbr[l.target].add(l.source); });
+const years = nodes.map(n => n.year).filter(Boolean); const y0 = Math.min(...years), y1 = Math.max(...years);
+
+const S = {edges:new Set(Object.keys(EDGE).filter(k=>EDGE[k].on)), roles:new Set(Object.keys(ROLE)), color:"cluster", size:"cited_by",
+           layout:"net", hover:null, sel:null, cluster:null, rotate:!reduce, flow:!reduce};
+
+const vnDate = d => { const [y,m,dd] = String(d).split("-"); return dd ? `${dd}/${m}/${y}` : d; };
+$("sub").textContent = `Khớp ${M.n_seeds}/${M.n_input} tài liệu, quét ${num(M.n_citing)} bài trích dẫn. Dữ liệu OpenAlex${M.s2?", Semantic Scholar":""}${M.icite?", NIH iCite":""}, truy xuất ${vnDate(M.generated)}.`;
+$("k1").textContent = `${M.n_seeds}/${M.n_input}`; $("k2").textContent = nodes.length; $("k3").textContent = num(links.length); $("k4").textContent = NET.clusters.length;
+$("foot").textContent = "Chỉ số trích dẫn đo mức được chú ý, không đo chất lượng nghiên cứu.";
+
+function hexMix(a, b, t){ const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); const A=p(a),B=p(b); return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join(""); }
+function baseColor(n){
+  if (S.color==="role") return ROLE[n.role];
+  if (S.color==="year") return n.year ? hexMix("#81759f","#f2e9d8",(n.year-y0)/Math.max(1,y1-y0)) : "#81759f";
+  return CL[(n.cluster-1) % CL.length];
+}
+function focusSet(){ const f = S.sel || S.hover; if (!f) return null; const s = new Set([f.id]); nbr[f.id].forEach(x => s.add(x)); return s; }
+function nodeVisible(n){ return S.roles.has(n.role); }
+function nodeColor(n){
+  const c = baseColor(n), f = focusSet();
+  if (f && !f.has(n.id)) return hexMix(c, "#120f17", .82);
+  if (S.cluster && n.cluster !== S.cluster) return hexMix(c, "#120f17", .82);
+  return c;
+}
+function sizeVal(n){ const v = n[S.size]; const mx = Math.max(...nodes.map(x => x[S.size] || 0)) || 1; return 1 + 26 * Math.sqrt(Math.max(0, v || 0) / mx); }
+function linkVisible(l){ const a = byId[l.source.id||l.source], b = byId[l.target.id||l.target]; return S.edges.has(l.type) && nodeVisible(a) && nodeVisible(b); }
+function linkOn(l){ const f = focusSet(); const a=l.source.id||l.source, b=l.target.id||l.target; return !f || (f.has(a) && f.has(b) && ((S.sel||S.hover).id===a || (S.sel||S.hover).id===b)); }
+function linkColor(l){ const c = EDGE[l.type].color; return linkOn(l) ? c : hexMix(c, "#120f17", .88); }
+
+let G;
+const gl = (() => { try { const c=document.createElement("canvas"); return !!(c.getContext("webgl2")||c.getContext("webgl")); } catch(e){ return false; } })();
+if (!gl || typeof ForceGraph3D === "undefined") { $("nogl").style.display = "grid"; }
+else {
+  G = new ForceGraph3D($("stage"), {controlType:"orbit", rendererConfig:{antialias:true, alpha:true}})
+    .backgroundColor("rgba(0,0,0,0)").showNavInfo(false)
+    .graphData({nodes, links})
+    .nodeId("id").nodeRelSize(3.4).nodeResolution(32).nodeOpacity(.96)
+    .nodeVal(sizeVal).nodeColor(nodeColor).nodeVisibility(nodeVisible).nodeLabel(() => "")
+    .linkVisibility(linkVisible).linkColor(linkColor).linkOpacity(.55)
+    .linkWidth(l => linkOn(l) && (S.sel||S.hover) ? 1.2 : (l.type==="cites" ? .5 : .35))
+    .linkCurvature(l => l.type==="similar" ? .28 : l.type==="cocitation" ? .14 : l.type==="coupling" ? -.14 : 0)
+    .linkDirectionalArrowLength(l => l.type==="cites" ? 3.2 : 0).linkDirectionalArrowRelPos(1).linkDirectionalArrowColor(linkColor)
+    .linkDirectionalParticles(l => S.flow && l.type==="cites" ? 2 : 0).linkDirectionalParticleWidth(1.6)
+    .linkDirectionalParticleSpeed(.0045).linkDirectionalParticleColor(() => "#fff4de")
+    .d3VelocityDecay(.38).cooldownTicks(140)
+    .onNodeHover(n => { S.hover = n || null; $("stage").style.cursor = n ? "pointer" : ""; refresh(); tip(n); })
+    .onNodeClick(n => select(n, true))
+    .onBackgroundClick(() => { select(null); });
+  G.d3Force("charge").strength(-70);
+  G.d3Force("link").distance(l => l.type==="cites" ? 46 : 70).strength(l => l.type==="cites" ? .22 : .08 + .3 * (l.weight || 0));
+  const L = G.lights(); const Dir = L[1] && L[1].constructor;
+  if (Dir) { const rim = new Dir(0xc3a3f0, .55); rim.position.set(-300, 200, -260); G.scene().add(rim); }
+  const ctl = G.controls(); ctl.autoRotate = S.rotate; ctl.autoRotateSpeed = .45; ctl.enableDamping = true; ctl.dampingFactor = .08;
+  ctl.addEventListener("start", () => { if (S.rotate) setRotate(false); });
+  const st = $("stage"); new ResizeObserver(() => G.width(st.clientWidth).height(st.clientHeight)).observe(st);
+  let fitted = false;
+  G.onEngineStop(() => { if (!fitted) { fitted = true; fit(1200); } });
+  setTimeout(() => { if (!fitted) fit(900); }, 2500);
+  requestAnimationFrame(labelLoop);
+}
+
+function core(){
+  // frame the body of the network: skip pinned isolates and far outliers
+  const pts = nodes.filter(n => nodeVisible(n) && !n.isolated);
+  const c = ["x","y","z"].map(k => pts.reduce((a, n) => a + n[k], 0) / Math.max(1, pts.length));
+  const d = pts.map(n => Math.hypot(n.x - c[0], n.y - c[1], n.z - c[2])).sort((a, b) => a - b);
+  const lim = (d[Math.floor(d.length * .9)] || 0) * 1.25;
+  return n => nodeVisible(n) && !n.isolated && Math.hypot(n.x - c[0], n.y - c[1], n.z - c[2]) <= lim;
+}
+function fit(ms){ if (G) G.zoomToFit(reduce ? 0 : ms, 40, core()); }
+function refresh(){ if (!G) return; G.nodeColor(nodeColor).linkColor(linkColor).linkDirectionalArrowColor(linkColor).linkWidth(G.linkWidth()); }
+function relayout(){
+  if (!G) return;
+  nodes.forEach(n => { if (n.isolated) return; if (S.layout==="time" && n.year) n.fx = (n.year - (y0 + y1) / 2) * 22; else delete n.fx; });
+  G.d3ReheatSimulation();
+  setTimeout(() => fit(900), 1600);
+}
+function setRotate(v){ S.rotate = v; $("rotBtn").setAttribute("aria-pressed", v); if (G) G.controls().autoRotate = v; }
+
+function select(n, fly){
+  S.sel = n || null; refresh();
+  if (!n) { $("drawer").classList.remove("open"); return; }
+  if (fly && G) {
+    const d = 85, r = Math.hypot(n.x, n.y, n.z) || 1, k = 1 + d / r;
+    G.cameraPosition({x:n.x*k, y:n.y*k, z:n.z*k}, n, reduce ? 0 : 1300);
+    setRotate(false);
+  }
+  detail(n); $("drawer").classList.add("open");
+}
+function detail(n){
+  const rel = links.filter(l => (l.source.id||l.source)===n.id || (l.target.id||l.target)===n.id);
+  const other = l => { const a=l.source.id||l.source, b=l.target.id||l.target; return byId[a===n.id ? b : a]; };
+  const group = (t, lab) => {
+    const r = rel.filter(l => l.type===t); if (!r.length) return "";
+    return `<h4>${lab} (${r.length})</h4>` + r.sort((a,b) => (b.weight||0)-(a.weight||0)).map(l => {
+      const o = other(l); const dir = t==="cites" ? ((l.source.id||l.source)===n.id ? "Trích " : "Được trích bởi ") : "";
+      const v = t==="cites" ? "" : ` <small>${t==="similar" ? "cos " + l.value : l.value + (t==="coupling" ? " TL chung" : " lần trích cùng")}</small>`;
+      return `<button class="rel" data-id="${esc(o.id)}">${dir}${o.ref ? "[" + o.ref + "] " : ""}${esc(shortName(o))}${v}<br><small>${esc((o.title||"").slice(0, 90))}</small></button>`;
+    }).join("");
+  };
+  const pct = n.pct==null ? "" : `<div class="bar"><i style="width:${Math.max(2, n.pct)}%"></i></div>`;
+  $("detail").innerHTML = `
+    <span class="pill"><i style="background:${baseColor(n)}"></i>${ROLE_NAME[n.role]}${n.ref ? ", TL " + n.ref : ""}${n.role!=="seed" && n.suggest_score ? ", " + n.suggest_score + " tài liệu đầu vào" : ""}</span>
+    ${n.retracted ? '<p class="warn">Bài đã bị thu hồi</p>' : ""}${n.concern ? '<p class="warn">Có expression of concern</p>' : ""}${n.corrected ? '<p class="warn">Có đính chính</p>' : ""}
+    ${n.notices ? `<p class="by">Thông báo (Crossref): ${esc(n.notices)}</p>` : ""}
+    <h3>${esc(n.title)}</h3>
+    <p class="by">${esc(n.first_author)}${n.n_authors>1 ? " và cộng sự" : ""}, ${n.year || ""}${n.venue ? ". " + esc(n.venue) : ""}</p>
+    ${n.tldr ? `<p class="tldr">${esc(n.tldr)}<br><small style="color:var(--faint)">Tóm tắt một câu của Semantic Scholar</small></p>` : ""}
+    <div class="metrics">
+      <div class="metric"><b>${num(n.cited_by)}</b><span>Tổng trích dẫn, OpenAlex</span></div>
+      <div class="metric"><b>${num(n.fwci,2)}</b><span>FWCI, 1 là trung bình thế giới</span></div>
+      <div class="metric"><b>${num(n.pct,1)}</b><span>Phân vị chuẩn hoá${n.top1 ? ", top 1%" : n.top10 ? ", top 10%" : ""}</span>${pct}</div>
+      <div class="metric"><b>${num(n.rcr,2)}</b><span>RCR, NIH iCite${n.nih_pct!=null ? ", phân vị " + num(n.nih_pct,1) : ""}</span></div>
+      <div class="metric"><b>${num(n.s2_influential)}</b><span>Trích dẫn ảnh hưởng, Semantic Scholar (tổng ${num(n.s2_cites)})</span></div>
+      <div class="metric"><b>${n.local_in_seeds}</b><span>Được tài liệu trong danh mục trích (trên bản đồ ${n.local_in})</span></div>
+    </div>
+    <p class="by">${esc(n.topic || "")}${n.oa ? ". Có bản truy cập mở" : ""}</p>
+    <div class="links">${n.doi ? `<a href="https://doi.org/${esc(n.doi)}" target="_blank" rel="noopener">DOI</a>` : ""}<a href="https://openalex.org/${esc(n.id)}" target="_blank" rel="noopener">OpenAlex</a>${n.pmid ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(n.pmid)}/" target="_blank" rel="noopener">PubMed</a>` : ""}</div>
+    ${group("cites","Trích dẫn trực tiếp")}${group("cocitation","Thường được trích cùng")}${group("coupling","Dùng chung tài liệu tham khảo")}${group("similar","Nội dung tương đồng")}`;
+  $("detail").querySelectorAll(".rel").forEach(b => b.onclick = () => select(byId[b.dataset.id], true));
+}
+function tip(n){
+  const t = $("tip"); if (!n) { t.style.display = "none"; return; }
+  t.innerHTML = `<b>${n.ref ? "[" + n.ref + "] " : ""}${esc(shortName(n))}</b>${esc(n.title)}`;
+  t.style.display = "block";
+}
+addEventListener("pointermove", e => { const t = $("tip"); if (t.style.display==="block") { t.style.left = Math.min(innerWidth - 360, e.clientX + 16) + "px"; t.style.top = (e.clientY + 16) + "px"; } });
+
+// labels: inputs, suggestions with high attention, the hovered and selected paper; they fade with depth
+const labelPool = {};
+function labelLoop(){
+  if (G) {
+    const cam = G.camera().position, f = focusSet();
+    const show = nodes.filter(n => nodeVisible(n) && (n.role==="seed" || sizeVal(n) > 14 || (f && f.has(n.id))));
+    const ds = show.map(n => Math.hypot(n.x-cam.x, n.y-cam.y, n.z-cam.z)); const dmin = Math.min(...ds), dmax = Math.max(...ds);
+    const seen = new Set(), boxes = [];
+    const order = show.map((n, i) => i).sort((a, b) => {
+      const fa = (S.sel && S.sel.id===show[a].id) || (S.hover && S.hover.id===show[a].id), fb = (S.sel && S.sel.id===show[b].id) || (S.hover && S.hover.id===show[b].id);
+      return (fb - fa) || (ds[a] - ds[b]); });
+    order.forEach(i => { const n = show[i];
+      const p = G.graph2ScreenCoords(n.x, n.y, n.z); let el = labelPool[n.id];
+      if (!el) { el = labelPool[n.id] = document.createElement("div"); el.className = "lab"; $("labels").appendChild(el); }
+      const focus = (S.sel && S.sel.id===n.id) || (S.hover && S.hover.id===n.id);
+      el.className = "lab" + (focus ? " big" : "");
+      el.innerHTML = (n.ref ? `<em>${n.ref}</em>` : "") + esc(shortName(n));
+      let o = 1 - .75 * (ds[i] - dmin) / Math.max(1, dmax - dmin);
+      if (f && !f.has(n.id)) o *= .25; if (S.cluster && n.cluster !== S.cluster) o *= .25;
+      const w = (shortName(n).length + (n.ref ? 3 : 0)) * (focus ? 8.5 : 6.6), bx = [p.x + 8, p.y - 14, p.x + 12 + w, p.y + 4];
+      if (!focus && boxes.some(b => !(bx[2] < b[0] || b[2] < bx[0] || bx[3] < b[1] || b[3] < bx[1]))) { el.style.opacity = 0; return; }
+      boxes.push(bx);
+      el.style.opacity = o.toFixed(2); el.style.transform = `translate(${(p.x + 10).toFixed(1)}px,${(p.y - 7).toFixed(1)}px)`;
+      el.style.left = "0"; el.style.top = "0"; seen.add(n.id);
+    });
+    Object.keys(labelPool).forEach(id => { if (!seen.has(id)) labelPool[id].style.opacity = 0; });
+  }
+  requestAnimationFrame(labelLoop);
+}
+
+// controls
+function toggle(container, key, label, extra){
+  const b = document.createElement("button"); b.className = "toggle"; b.setAttribute("aria-pressed", "false");
+  b.innerHTML = `<span class="sw"></span><span>${label}</span>${extra || ""}`; container.appendChild(b); return b;
+}
+Object.entries(EDGE).forEach(([k, e]) => {
+  const curve = {cites:"M1 5 L25 5", cocitation:"M1 8 Q13 0 25 8", coupling:"M1 2 Q13 10 25 2", similar:"M1 9 Q13 -3 25 9"}[k];
+  const b = toggle($("edgeToggles"), k, e.name, `<svg class="ln" viewBox="0 0 26 10"><path d="${curve}" fill="none" stroke="${e.color}" stroke-width="1.6"/></svg>`);
+  b.setAttribute("aria-pressed", S.edges.has(k));
+  b.onclick = () => { S.edges.has(k) ? S.edges.delete(k) : S.edges.add(k); b.setAttribute("aria-pressed", S.edges.has(k)); if (G) G.linkVisibility(linkVisible); };
+});
+Object.keys(ROLE).forEach(k => {
+  const b = toggle($("roleToggles"), k, ROLE_NAME[k]); b.setAttribute("aria-pressed", true);
+  b.onclick = () => { S.roles.has(k) ? S.roles.delete(k) : S.roles.add(k); b.setAttribute("aria-pressed", S.roles.has(k)); if (G) G.nodeVisibility(nodeVisible).linkVisibility(linkVisible); };
+});
+function seg(id, cb){ $(id).querySelectorAll("button").forEach(b => b.onclick = () => { $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b)); cb(b.dataset.v); }); }
+seg("layoutSeg", v => { S.layout = v; relayout(); });
+seg("colorSeg", v => { S.color = v; S.cluster = null; legend(); refresh(); if (S.sel) detail(S.sel); });
+$("size").onchange = e => { S.size = e.target.value; if (G) G.nodeVal(sizeVal); };
+function legend(){
+  const L = $("legend"); L.innerHTML = "";
+  if (S.color==="cluster") {
+    $("legendTitle").textContent = "Cụm chủ đề";
+    NET.clusters.forEach(c => {
+      const b = document.createElement("button"); b.className = "chip"; b.setAttribute("aria-pressed", "false");
+      b.innerHTML = `<i style="background:${CL[(c.cluster-1) % CL.length]}"></i>${esc(c.terms.slice(0,2).join(", "))} <span style="color:var(--faint)">${c.size}</span>`;
+      b.onclick = () => { S.cluster = S.cluster===c.cluster ? null : c.cluster; L.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x===b && !!S.cluster)); refresh(); };
+      L.appendChild(b);
+    });
+    $("legendNote").textContent = "Bấm một cụm để làm nổi các bài trong cụm.";
+  } else if (S.color==="role") {
+    $("legendTitle").textContent = "Vai trò";
+    L.innerHTML = Object.keys(ROLE).map(k => `<span class="chip" style="cursor:default"><i style="background:${ROLE[k]}"></i>${ROLE_NAME[k]}</span>`).join("");
+    $("legendNote").textContent = "";
+  } else {
+    $("legendTitle").textContent = "Năm xuất bản";
+    L.innerHTML = `<span class="chip" style="cursor:default"><i style="background:#81759f"></i>${y0}</span><span class="chip" style="cursor:default"><i style="background:#f2e9d8"></i>${y1}</span>`;
+    $("legendNote").textContent = "Bài càng mới càng sáng.";
+  }
+  if (M.unmatched && M.unmatched.length) $("legendNote").textContent += ` ${M.unmatched.length} tài liệu không có trong OpenAlex nên không hiện (xem report.md).`;
+}
+legend();
+const q = $("q"), R = $("results");
+q.oninput = () => {
+  const s = q.value.trim().toLowerCase(); if (!s) { R.style.display = "none"; return; }
+  const hits = nodes.filter(n => `${n.ref||""} ${n.title} ${n.first_author}`.toLowerCase().includes(s)).slice(0, 8);
+  R.innerHTML = hits.length ? hits.map(n => `<button role="option" data-id="${esc(n.id)}">${n.ref ? "[" + n.ref + "] " : ""}${esc(shortName(n))}<br><small style="color:var(--faint)">${esc(n.title.slice(0, 80))}</small></button>`).join("") : `<p style="margin:8px;color:var(--muted)">Không thấy bài phù hợp</p>`;
+  R.style.display = "block"; R.querySelectorAll("button").forEach(b => b.onclick = () => { R.style.display = "none"; select(byId[b.dataset.id], true); });
+};
+q.onkeydown = e => { if (e.key==="Enter") { const b = R.querySelector("button"); if (b) b.click(); } if (e.key==="Escape") R.style.display = "none"; };
+$("close").onclick = () => select(null);
+$("rotBtn").onclick = () => setRotate(!S.rotate);
+$("fitBtn").onclick = () => { select(null); fit(900); };
+$("flowBtn").setAttribute("aria-pressed", S.flow);
+$("flowBtn").onclick = () => { S.flow = !S.flow; $("flowBtn").setAttribute("aria-pressed", S.flow); if (G) G.linkDirectionalParticles(l => S.flow && l.type==="cites" ? 2 : 0); };
+$("panelBtn").onclick = () => { const c = $("controls").classList.toggle("show"); $("panelBtn").setAttribute("aria-pressed", c); };
+addEventListener("keydown", e => {
+  if (e.target.tagName==="INPUT" || e.target.tagName==="SELECT") return;
+  if (e.key==="Escape") select(null);
+  if (e.key===" ") { e.preventDefault(); setRotate(!S.rotate); }
+  if (e.key==="r" || e.key==="R") $("fitBtn").click();
+});
+}
+</script>
+</body>
+</html>

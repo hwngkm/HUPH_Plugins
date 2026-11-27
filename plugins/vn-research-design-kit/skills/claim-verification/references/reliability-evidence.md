@@ -1,0 +1,20 @@
+# Evidence behind the verification rules
+
+Checked 2026-11-23. References with a DOI or arXiv id passed verify_refs.py (12 of 12 VERIFIED); the Lancet letter and the Chroma and Anthropic pages were read through the source named.
+
+| Finding | Rule it supports | Source |
+|---|---|---|
+| Without external feedback, models do not reliably fix their own reasoning; with tool or execution feedback they can | Verify with tools, not by re-reading | Huang J et al. Large language models cannot self-correct reasoning yet. ICLR 2024. arXiv:2310.01798 |
+| Drafting, planning verification questions, answering them independently, then revising reduces hallucination | Independent verification questions | Dhuliawala S et al. Chain-of-verification reduces hallucination in large language models. Findings of ACL 2024:3563-78. doi:10.18653/v1/2024.findings-acl.212 |
+| Disagreement in meaning across samples flags confabulations | Consistency check for unsourced high-stakes claims | Farquhar S, Kossen J, Kuhn L, Gal Y. Detecting hallucinations in large language models using semantic entropy. Nature. 2024;630:625-30. doi:10.1038/s41586-024-07421-0 |
+| Accuracy-only grading rewards guessing over admitting uncertainty | [TBD] beats a guess | Kalai AT, Nachum O, Vempala SS, Zhang E. Why language models hallucinate. arXiv:2509.04664 (2025) |
+| Abstention is a recognised way to reduce hallucination | Permission to say "không đủ bằng chứng" | Wen B et al. Know your limits: a survey of abstention in large language models. Trans Assoc Comput Linguist. 2025;13:529-56. doi:10.1162/tacl_a_00754 |
+| GPT-4o fabricated 35 of 176 citations (19.9%) in literature reviews | Every reference checked by script | Linardon J, Jarman H, McClure Z, Anderson C, et al. JMIR Ment Health. 2025;12:e80371. doi:10.2196/80371 |
+| Papers in PubMed Central with at least one fabricated reference rose from about 1 in 2,828 (2023) to 1 in 458 (2025) and 1 in 277 (early 2026) | Reference checks before submission | Topaz M et al. Correspondence, The Lancet, 9 May 2026 (reported by Retraction Watch, 7 May 2026) |
+| 100 AI-fabricated citations in 53 accepted NeurIPS 2025 papers passed review by 3 to 5 experts per paper | Check that every reference exists and matches its identifier; reviewers do not catch it | Compound deception in elite peer review, arXiv:2602.05930 (2026) |
+| Commercial legal research tools using retrieval still hallucinated; vendor claims were overstated | Quote official legal text; snippets are discovery only | Magesh V et al. Hallucination-free? Assessing the reliability of leading AI legal research tools. J Empir Leg Stud. 2025;22(2):216-42. doi:10.1111/jels.12413 |
+| Performance drops when relevant information sits in the middle of long contexts | Extract quotes first; keep key rules at the start and end | Liu NF et al. Lost in the middle: how language models use long contexts. Trans Assoc Comput Linguist. 2024;12:157-73. doi:10.1162/tacl_a_00638 |
+| Reliability falls as input length grows, even on simple tasks | Keep skills lean; load references only when needed | Hong K, Troynikov A, Huber J. Context rot. Chroma technical report, July 2025 |
+| Instruction following degrades as the number of simultaneous instructions grows, with bias toward earlier ones | Few house rules, most important first; enforce with scripts and hooks | Jaroslawicz D et al. How many instructions can LLMs follow at once? arXiv:2507.11538 (NeurIPS 2025) |
+| LLM judges show position and self-preference biases | Review by a separate agent with a checklist and evidence | Shi L et al. Judging the judges: a systematic study of position bias in LLM-as-a-judge. arXiv:2406.07791; Wataoka K, Takahashi T, Ri R. Self-preference bias in LLM-as-a-judge. arXiv:2410.21819 |
+| Anthropic guidance: allow "I don't know", extract direct quotes for long documents, retract claims without a supporting quote, compare multiple runs | Steps 3 to 6 of the workflow | Anthropic. Reduce hallucinations. platform.claude.com/docs (accessed 2026-11-23) |
