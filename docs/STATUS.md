@@ -71,3 +71,4 @@ Version vn = kim với minor + 1, giữ patch.
 | 27/11/2026 | Chạy thử từ repo (docs/trials/2026-11-27.md): 4 lớp, sửa 7 lỗi và chỗ chưa rõ |
 | 27/11/2026 | Vòng 11 tỉa mô tả, chạy tay trong phiên của chủ repo, PR riêng |
 | 27/11/2026 | Học từ mattpocock/skills (MIT, commit 6f7f783): user-invoked skill, router, handoff, writing-for-agents, kiểm khoá trùng, đường dẫn chéo, cài Codex và Copilot qua marketplace |
+| 28/11/2026 | Eval hành vi S1 đến S9, 17 lượt agent (docs/evals/2026-11-28/RESULTS.md): bản mới đạt S1, S2, S3, S5, S6, S7, S8; S9 đạt một phần; S4 chưa thử được vì mạng chặn; không kịch bản nào lùi so với bản cũ. Cần kiểm lại trên Công báo việc Nghị định 392/2026/NĐ-CP sửa Nghị định 356/2025/NĐ-CP |
