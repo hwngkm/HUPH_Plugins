@@ -5,11 +5,11 @@ Bản đầy đủ hơn nằm ở project claude.ai "Xây dựng plugin cá nhâ
 ## Phiên bản
 
 | Plugin | Nguồn (src/) | Bản build (plugins/) |
-|---|---|---|
-| vn-research-design-kit | 0.8.9 | 0.8.9 |
-| research-methods-kit | 0.4.14 | 0.4.14 |
+| vn-research-design-kit | 0.8.12 | 0.8.12 |
+| research-methods-kit | 0.4.15 | 0.4.15 |
+| eng-product-kit | 0.7.12 | 0.7.12 |
 | eng-product-kit | 0.7.11 | 0.7.11 |
-| architecture-design-kit | 0.2.17 | 0.2.17 |
+| ai-leadership-governance-kit | 0.1.9 | 0.1.9 |
 | ai-leadership-governance-kit | 0.1.8 | 0.1.8 |
 
 Version vn = kim với minor + 1, giữ patch.
@@ -47,7 +47,7 @@ Version vn = kim với minor + 1, giữ patch.
 
 ## Pháp lý đã đối chiếu bản chính thức
 
-- Nghị định 392/2026/NĐ-CP, Chương VII (Điều 42 đến 47), Điều 48, Điều 49 khoản 3: Công báo số 566 ngày 30/10/2026, trang 77 đến 81.
+- Đã gỡ 28/11/2026: ghi chú cũ cho rằng Nghị định 392/2026/NĐ-CP sửa Nghị định 356/2025/NĐ-CP; chủ repo đọc văn bản 392 không thấy dẫn tới 356, hai lượt tra trực tuyến cũng không xác nhận được.
 - Nghị định 356/2025/NĐ-CP bản gốc, Điều 19 khoản 4 đến 6: vbpl.moj.gov.vn.
 
 ## Bài học
