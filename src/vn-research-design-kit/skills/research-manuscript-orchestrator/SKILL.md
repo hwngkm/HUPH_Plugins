@@ -20,6 +20,8 @@ Sources of the design: PaperOrchestra (Song et al. 2026, arXiv:2604.05018, Apach
 
 Missing idea or log -> stop and ask; never draft from topic alone. Before starting, state cost: this is many tool calls (search + verification + several review rounds); offer to run one stage at a time.
 
+Scope (house rule 7): a request for one section, one figure or one revision runs only the stage that produces it, reads the existing `ms/` files it depends on, and re-checks only what changed. Run all stages only when the user asks for the whole manuscript.
+
 Work in `ms/` (or the user's folder). Every stage writes a file; later stages read files, not memory.
 
 ## Stage 1 - Outline (`ms/outline.json`)

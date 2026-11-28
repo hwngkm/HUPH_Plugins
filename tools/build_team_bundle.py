@@ -8,7 +8,7 @@ plugins/ (built kits, the marketplace serves these), dist/ (zip for people witho
 
 Steps: copy the 5 kits into a fresh build folder; replace check-mark emoji (fixglyphs.py); then gate: plugin.json name/version/description,
 SKILL.md front matter (PyYAML, name = folder, description <= 1024 bytes), every script compiles and
-answers --help, `claude plugin validate` on each kit, no personal details (check_personal.py). Writes one .plugin per kit,
+answers --help, `claude plugin validate` on each kit, offline script tests (run_tests.py), no personal details (check_personal.py). Writes one .plugin per kit,
 HUONG-DAN-CAI-DAT.md and a zip. Stops on the first failed gate.
 """
 import argparse, datetime, hashlib, json, os, pathlib, py_compile, re, shutil, subprocess, sys, zipfile
@@ -85,6 +85,10 @@ def main():
     r = subprocess.run([sys.executable, str(WORK / "skillcheck.py")] + [str(BUILD / k) for k in kits], capture_output=True, text=True)
     if r.returncode:
         fail("Agent Skills check:\n" + r.stdout[-1500:])
+    # offline tests of the skill scripts; every skill with scripts/ has tests or is listed in tests/PENDING.txt
+    r = subprocess.run([sys.executable, str(WORK / "run_tests.py")], capture_output=True, text=True)
+    if r.returncode:
+        fail("script tests:\n" + (r.stdout + r.stderr)[-1500:])
     seen, budget, user_invoked = {}, {}, []
     for k in kits:
         for sk in (BUILD / k / "skills").glob("*/SKILL.md"):

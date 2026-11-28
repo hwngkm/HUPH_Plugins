@@ -1,0 +1,12 @@
+# Skills that ship scripts/ but have no tests yet (tools/run_tests.py). Remove a line when its tests land; this list only shrinks.
+architecture-design-kit/codebase-onboarding
+architecture-design-kit/diagram-design
+architecture-design-kit/enterprise-architecture
+architecture-design-kit/pipeline-status-map
+eng-product-kit/repo-and-model-research
+eng-product-kit/sfia-growth-plan
+research-methods-kit/fulltext-retrieval
+research-methods-kit/literature-network-map
+research-methods-kit/research-quality-appraisal
+vn-research-design-kit/scientific-visual-design
+vn-research-design-kit/slide-template-adapter

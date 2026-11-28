@@ -1,4 +1,4 @@
-# Tình trạng bộ plugin (cập nhật 27/11/2026)
+# Tình trạng bộ plugin (cập nhật 28/11/2026)
 
 Bản đầy đủ hơn nằm ở project claude.ai "Xây dựng plugin cá nhân" (claude/plugin-status.md). Phiên tự cải tiến hằng tuần ghi kết quả vào file này.
 
@@ -6,11 +6,11 @@ Bản đầy đủ hơn nằm ở project claude.ai "Xây dựng plugin cá nhâ
 
 | Plugin | Nguồn (src/) | Bản build (plugins/) |
 |---|---|---|
-| vn-research-design-kit | 0.8.4 | 0.8.4 |
-| research-methods-kit | 0.4.11 | 0.4.11 |
-| eng-product-kit | 0.7.9 | 0.7.9 |
-| architecture-design-kit | 0.2.14 | 0.2.14 |
-| ai-leadership-governance-kit | 0.1.6 | 0.1.6 |
+| vn-research-design-kit | 0.8.8 | 0.8.8 |
+| research-methods-kit | 0.4.13 | 0.4.13 |
+| eng-product-kit | 0.7.11 | 0.7.11 |
+| architecture-design-kit | 0.2.17 | 0.2.17 |
+| ai-leadership-governance-kit | 0.1.8 | 0.1.8 |
 
 Version vn = kim với minor + 1, giữ patch.
 
@@ -42,6 +42,7 @@ Version vn = kim với minor + 1, giữ patch.
 | 17 | research-quality-appraisal thêm "đọc kỹ bài này", "three-pass reading" | RoB trong tổng quan ở lại systematic-review-workflow; link bài đi fulltext-retrieval trước | đúng 5/5 ca |
 | 27/11/2026 | thêm session-handoff và which-skill dạng user-invoked (disable-model-invocation) | danh sách skill model-invoked giữ 36.274 ký tự; build chặn router thiếu tên skill | đúng: 36.274 ký tự, xoá thử sustainable-ai khỏi router thì build dừng |
 | 27/11/2026, vòng 11 | tỉa 28 mô tả dài nhất theo mỗi nhánh một trigger, giữ mọi câu trỏ ranh giới; giữ lại retracted, expression of concern (vòng 10) và three-pass reading (vòng 17) | danh sách skill model-invoked giảm khoảng 15%, không ca nào rơi | đúng: 36.274 còn 30.501 ký tự; 48 ca cũ 48/48 trước và sau; 24 ca mới 24/24 trước và sau (docs/evals/2026-11-27) |
+| 28/11/2026 | thêm tests/ và tools/run_tests.py (phép thử ngoại tuyến cho script, cổng build: skill có scripts/ phải có test hoặc nằm trong tests/PENDING.txt, danh sách chỉ được giảm); house rule 7 (lời người dùng đặt phạm vi), áp vào research-manuscript-orchestrator | build dừng khi thêm script mới không có test; yêu cầu sửa một phần chỉ chạy giai đoạn liên quan | cổng chạy: 28 phép thử qua, 5/16 skill có script đã có test, 11 chờ |
 
 ## Pháp lý đã đối chiếu bản chính thức
 
