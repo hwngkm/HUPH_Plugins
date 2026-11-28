@@ -37,6 +37,7 @@ A flow is a path through skills. Most work follows one of the flows below; stand
 - humanizer-vi: emails, scripts, posts that sound AI-written; van-khoa-hoc-tieng-viet-tu-nhien for scientific prose.
 - slide-template-adapter (content into a real template), slide-infographic-vi (data-dense slides, numbers inside an existing PPTX), phan-bien-doc-lap-slide (independent review of a deck).
 - scientific-visual-design: posters, figures, visual abstracts, Vietnam maps.
+- video-script-storyboard-vi: video scripts, storyboards, voiceover, SRT captions and the render (ffmpeg, HyperFrames, Remotion).
 - vn-output-hygiene and claim-verification close every deliverable.
 
 ## Engineering and product (eng-product-kit)

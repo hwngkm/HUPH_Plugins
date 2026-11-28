@@ -10,6 +10,7 @@ Twelve skills, instructions in English (token-lean), output in Vietnamese unless
 | slide-template-adapter | Pour content into a real Slidesgo/Canva/PPTX template; embedded-font checks; Morph; regression QA. Scripts in `skills/slide-template-adapter/scripts/` |
 | slide-infographic-vi | Data-dense HTML slides captured to PNG, or editing numbers in an existing PPTX |
 | phan-bien-doc-lap-slide | Independent review of a deck built in another thread |
+| video-script-storyboard-vi | Video scripts, storyboards, voiceover, SRT captions and the render plan; `storyboard.py` checks timing, readability and sources |
 | scientific-visual-design | Posters, open-license scientific illustration, attribution |
 | prompt-engineering | Prompts, evaluation, prompt language for Vietnamese tasks, writing SKILL.md files |
 | ponytail-vi | Minimal-change coding, review/audit, keep/discard experiment loop |

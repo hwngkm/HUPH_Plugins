@@ -1,6 +1,6 @@
 # HUPH_Plugins
 
-Bộ 5 plugin, 58 skill dùng chung cho Claude, Antigravity, Gemini CLI và các agent đọc chuẩn Agent Skills. Repo riêng tư, chỉ dùng trong nhóm.
+Bộ 5 plugin, 59 skill dùng chung cho Claude, Antigravity, Gemini CLI và các agent đọc chuẩn Agent Skills. Repo riêng tư, chỉ dùng trong nhóm.
 
 ## Cài và cập nhật
 

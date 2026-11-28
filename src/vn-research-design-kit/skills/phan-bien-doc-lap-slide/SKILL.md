@@ -35,7 +35,7 @@ When judging approved vs new on visual quality (items 6-11), render both, label 
 ## 3b. Verdict: score, thresholds, automatic fails
 Any open P1 = not ready, whatever the scores. Then score items 6-11 each 0 to 3 (0 no evidence, 1 basic, 2 finished, 3 showcase), with one line of measured evidence each. Ready to send: no item below 2 and average at least 2.3. Version 1 of a deck has no baseline: write "chưa đo" for before, never invent a score.
 Automatic fails: text overflows or clips on any render; a figure differs from its source; an identity element missing; body text below the approved size; a slide that only a speaker can explain.
-Anchors: if `references/anchors/` holds slides rated 1, 2 and 3 (chosen by the owner), view them before scoring and score against them; until then score against the approved version and say no anchors were used. Measured numbers (`do_co_chu.py`, `contrast.py`) are evidence for a score, not the score; a low number needs an explanation, not padding.
+Anchors: view `references/anchors/` (score-1, score-2, score-3 and their README) before scoring and score against them; for a deck with an approved earlier version, also compare with that version. Measured numbers (`do_co_chu.py`, `contrast.py`) are evidence for a score, not the score; a low number needs an explanation, not padding.
 Adapted from the visual scorecard of majidmanzarpour/threejs-game-skills (MIT); no text copied.
 
 ## 4. Lessons from the previous review (11/2026)

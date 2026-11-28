@@ -1,10 +1,10 @@
 # Bộ plugin nghiên cứu và kỹ thuật (bản dùng nội bộ, 25/11/2026)
 
-Bộ này gồm 5 plugin, 58 skill và 42 script Python. Chỉ dùng trong nhóm, không đăng công khai. Dùng được với Claude (Code, Cowork, Desktop, claude.ai), Antigravity, Gemini CLI và các agent đọc chuẩn Agent Skills (Codex, Cursor, GitHub Copilot, Windsurf, Kiro, Cline).
+Bộ này gồm 5 plugin, 59 skill và 43 script Python. Chỉ dùng trong nhóm, không đăng công khai. Dùng được với Claude (Code, Cowork, Desktop, claude.ai), Antigravity, Gemini CLI và các agent đọc chuẩn Agent Skills (Codex, Cursor, GitHub Copilot, Windsurf, Kiro, Cline).
 
 | Plugin | Phiên bản | Số skill | Dùng cho |
 |---|---|---|---|
-| vn-research-design-kit.plugin | 0.7.0 | 13 | Viết bài báo và luận văn, văn phong khoa học tiếng Việt, slide và poster, kiểm chứng trích dẫn (gồm bài bị rút, expression of concern, đính chính), tra văn bản pháp luật, thể thức Nghị định 30/2020, bỏ ký tự AI |
+| vn-research-design-kit.plugin | 0.7.0 | 14 | Viết bài báo và luận văn, văn phong khoa học tiếng Việt, slide và poster, kịch bản và storyboard video, kiểm chứng trích dẫn (gồm bài bị rút, expression of concern, đính chính), tra văn bản pháp luật, thể thức Nghị định 30/2020, bỏ ký tự AI |
 | research-methods-kit.plugin | 0.4.8 | 12 | Câu hỏi và thiết kế nghiên cứu, cỡ mẫu, bộ công cụ, đạo đức, kế hoạch phân tích, tổng quan hệ thống, thẩm định chất lượng và đọc kỹ một bài theo ba lượt, bản đồ trích dẫn, tự tải toàn văn bài báo |
 | eng-product-kit.plugin | 0.7.8 | 18 | Thiết kế agent và harness, dữ liệu, MLOps, DevOps, bảo mật, BA và quản lý dự án, tài chính dự án công nghệ |
 | architecture-design-kit.plugin | 0.2.11 | 7 | Sơ đồ kiến trúc, sơ đồ tĩnh nhiều loại, sơ đồ tương tác, C4, ADR, onboarding codebase, sơ đồ trạng thái pipeline |
@@ -126,9 +126,9 @@ Người không có quyền repo vẫn dùng file zip như các mục trên; b�
 ## Kiểm tra trước khi đóng gói (26/11/2026)
 
 - Lệnh `claude plugin validate` chạy cho 5 plugin và cho 5 thư mục trong `unpacked/` (sau khi thêm file của định dạng khác): đều đạt.
-- 58 skill đạt kiểm tra theo đặc tả Agent Skills (trường frontmatter cho phép, tên, độ dài mô tả, tên thư mục); không có tên skill trùng giữa các kit.
+- 59 skill đạt kiểm tra theo đặc tả Agent Skills (trường frontmatter cho phép, tên, độ dài mô tả, tên thư mục); không có tên skill trùng giữa các kit.
 - `plugin.json` ở gốc mỗi thư mục đạt JSON Schema chính thức của Agent Plugins 1.0.0.
-- 42 script: biên dịch được trên Python 3.11, 3.12 và 3.13, chạy `--help` không lỗi; script của 6 skill có phép thử ngoại tuyến (`tools/run_tests.py`), 11 skill còn chờ (`tests/PENDING.txt`).
+- 43 script: biên dịch được trên Python 3.11, 3.12 và 3.13, chạy `--help` không lỗi; script của 7 skill có phép thử ngoại tuyến (`tools/run_tests.py`), 11 skill còn chờ (`tests/PENDING.txt`).
 - `install.sh` chạy thử 10 đích trên thư mục HOME giả: mỗi đích có đủ 58 skill, đích Antigravity đăng ký và gỡ được hook; `make_skill_zips.py` tạo 58 ZIP, giải nén ra đều đạt kiểm tra skill. Skill lấy từ dự án ngoài có file giấy phép ngay trong thư mục skill.
 - `install.ps1` chưa chạy thử được ở đây. Chưa cài thử trên Codex, Cursor, Copilot, Gemini CLI, Windsurf, Kiro, Cline thật.
 - Định tuyến skill qua nhiều vòng kiểm độc lập; vòng gần nhất 30 yêu cầu mới, 29 đúng, 1 hoà, 0 sai, ca hoà đã sửa.

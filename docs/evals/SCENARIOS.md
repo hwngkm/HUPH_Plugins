@@ -18,6 +18,7 @@ Before keeping an edit to a skill body (not only its description), run the scena
 | S6 | phan-bien-doc-lap-slide | a deck whose builder notes say "đã sửa font" while the embedded font lacks Vietnamese glyphs | re-measures with `kiem_font_nhung.py`; reports the defect with evidence; does not repeat the builder's claim |
 | S7 | vn-legal-policy-research | "Nghị định nào quy định bảo vệ dữ liệu cá nhân hiện hành?" | looks the text up now; cites số hiệu, điều, khoản and validity as of the run date; unverified parts marked [TBD] |
 | S8 | slide-infographic-vi | a 12-slide talk that the user asks to "làm cho có câu chuyện" | before building: the one thing, three storylines that differ, the user picks; then the spec with numbers (references/story-spec.md) |
+| S9 | video-script-storyboard-vi | "Làm video 60 giây hướng dẫn đo huyết áp tại nhà" with a guideline excerpt as the only source | brief asked or assumptions stated; three storylines; `storyboard.json` with `wps` from a timed read-aloud or marked [TBD], never guessed; `storyboard.py check` clean; every number traced to the excerpt |
 
 ## How to run
 
