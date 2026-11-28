@@ -1,6 +1,6 @@
 ---
 name: slide-infographic-vi
-description: Builds data-dense infographic slides as fixed-frame HTML captured to PNG for PPTX, or edits text/numbers inside an existing PPTX while keeping its layout. Use for pitch decks, thesis-defence or results slides that need tight layout control ("làm slide infographic", "trực quan hoá số liệu trên slide", "sửa số trên slide"). Dashboards and exploratory charts go to data-science-analytics; a chart for a slide is laid out here, with chart marks per dataviz.
+description: Builds data-dense infographic slides as fixed-frame HTML captured to PNG for PPTX, or edits text/numbers inside an existing PPTX while keeping its layout. Use for pitch decks, thesis-defence or results slides that need tight layout control ("làm slide infographic", "trực quan hoá số liệu trên slide", "sửa số trên slide", "kịch bản hoặc storyboard cho bài trình bày"). Dashboards and exploratory charts go to data-science-analytics; a chart for a slide is laid out here, with chart marks per dataviz.
 ---
 
 # Vietnamese infographic slides - build and edit
@@ -9,10 +9,11 @@ For **data-dense** slides needing pixel-level layout control. Text-heavy decks -
 
 **Not for template jobs.** The user asks for an existing template (Slidesgo, SlidesCarnival, Canva...) -> `slide-template-adapter`. Never rebuild a whole deck with Flow A or pptxgenjs instead of a template: conference deck v9 (11/2026) did, lost the footer band, and the user called it "xấu và thô". Flow A is only for single infographic slides inserted into a template deck.
 
-## Step 0 - settle three things first
+## Step 0 - settle these first
 1. **Number source file** (see Data discipline). None -> ask; never fill numbers.
 2. **Frame size**: default 1600×900 px (16:9); 1600×1200 (4:3). Fix once per deck.
 3. **Flow A or B** (below). Unclear -> ask; they differ completely.
+4. **Story first** for a new talk, pitch or video of more than about 5 slides, or when asked for a story, script or storyboard: one thing, three storylines, the user picks, then `SPEC.md` (`references/story-spec.md`). Not for edits.
 
 Repo/folder path: ask if unknown this session, then `device_list_dir` for current file names. Never hardcode paths or file names (they get renamed, suffixed, moved).
 

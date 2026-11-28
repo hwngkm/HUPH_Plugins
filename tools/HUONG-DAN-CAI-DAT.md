@@ -1,6 +1,6 @@
 # Bộ plugin nghiên cứu và kỹ thuật (bản dùng nội bộ, 25/11/2026)
 
-Bộ này gồm 5 plugin, 58 skill và 41 script Python. Chỉ dùng trong nhóm, không đăng công khai. Dùng được với Claude (Code, Cowork, Desktop, claude.ai), Antigravity, Gemini CLI và các agent đọc chuẩn Agent Skills (Codex, Cursor, GitHub Copilot, Windsurf, Kiro, Cline).
+Bộ này gồm 5 plugin, 58 skill và 42 script Python. Chỉ dùng trong nhóm, không đăng công khai. Dùng được với Claude (Code, Cowork, Desktop, claude.ai), Antigravity, Gemini CLI và các agent đọc chuẩn Agent Skills (Codex, Cursor, GitHub Copilot, Windsurf, Kiro, Cline).
 
 | Plugin | Phiên bản | Số skill | Dùng cho |
 |---|---|---|---|
@@ -128,7 +128,7 @@ Người không có quyền repo vẫn dùng file zip như các mục trên; b�
 - Lệnh `claude plugin validate` chạy cho 5 plugin và cho 5 thư mục trong `unpacked/` (sau khi thêm file của định dạng khác): đều đạt.
 - 58 skill đạt kiểm tra theo đặc tả Agent Skills (trường frontmatter cho phép, tên, độ dài mô tả, tên thư mục); không có tên skill trùng giữa các kit.
 - `plugin.json` ở gốc mỗi thư mục đạt JSON Schema chính thức của Agent Plugins 1.0.0.
-- 41 script: biên dịch được trên Python 3.11, 3.12 và 3.13, chạy `--help` không lỗi.
+- 42 script: biên dịch được trên Python 3.11, 3.12 và 3.13, chạy `--help` không lỗi; script của 6 skill có phép thử ngoại tuyến (`tools/run_tests.py`), 11 skill còn chờ (`tests/PENDING.txt`).
 - `install.sh` chạy thử 10 đích trên thư mục HOME giả: mỗi đích có đủ 58 skill, đích Antigravity đăng ký và gỡ được hook; `make_skill_zips.py` tạo 58 ZIP, giải nén ra đều đạt kiểm tra skill. Skill lấy từ dự án ngoài có file giấy phép ngay trong thư mục skill.
 - `install.ps1` chưa chạy thử được ở đây. Chưa cài thử trên Codex, Cursor, Copilot, Gemini CLI, Windsurf, Kiro, Cline thật.
 - Định tuyến skill qua nhiều vòng kiểm độc lập; vòng gần nhất 30 yêu cầu mới, 29 đúng, 1 hoà, 0 sai, ca hoà đã sửa.

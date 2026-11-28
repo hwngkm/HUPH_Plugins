@@ -24,6 +24,8 @@ Scope (house rule 7): a request for one section, one figure or one revision runs
 
 Work in `ms/` (or the user's folder). Every stage writes a file; later stages read files, not memory.
 
+Before the first stage of a run, declare its outputs: `python3 <this skill's base dir>/scripts/check_manifest.py --new <run-id> --out ms/run-manifest.json`, then list every file this run must write (only the stages in scope). A new run id for each run that changes content; never relabel old files as this run's.
+
 ## Stage 1 - Outline (`ms/outline.json`)
 One JSON object with three keys:
 - `plotting_plan`: per figure `figure_id` (semantic, e.g. `fig_kap_score_by_group`), `plot_type` "plot" | "diagram", `data_source` (log file), `objective`, `aspect_ratio`.
@@ -88,4 +90,6 @@ Deliberate deviations from PaperOrchestra (integrity): never remove or hide limi
 - Final checks (all must pass): every number in text/tables/figures has provenance and matches the log; every citation key is in the registry; no reference after cutoff used as prior art; claims match study design; template sections complete; AI-use disclosure drafted per school/journal policy; `vn-output-hygiene` (run `<this skill's base dir>/../vn-output-hygiene/scripts/check_ai_chars.py` on the delivered file; must print "clean").
 
 ## Deliver
+First `python3 <this skill's base dir>/scripts/check_manifest.py ms/run-manifest.json` must print "clean". It proves the declared files exist and are fresh, not that they are right; the Stage 6 checks cover content. A file that fails stays listed as missing, never dropped from the manifest.
+
 Draft file(s), figures + scripts, registry + bibliography, `provenance.csv`, review log, and a short list: open `[TBD]`s, reviewer requests needing new data, unverified hints dropped. Label as draft for the user's verification.

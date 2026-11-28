@@ -32,6 +32,12 @@ Scripts live in the `slide-template-adapter` skill's `scripts/` folder (`kiem_fo
 ## 3. Blind comparison (adapted from karpathy/llm-council)
 When judging approved vs new on visual quality (items 6-11), render both, label them A/B in random order, judge per slide without knowing which is new, then unblind. Record the A/B mapping in the review doc. Numeric checks (1-5) stay unblinded.
 
+## 3b. Verdict: score, thresholds, automatic fails
+Any open P1 = not ready, whatever the scores. Then score items 6-11 each 0 to 3 (0 no evidence, 1 basic, 2 finished, 3 showcase), with one line of measured evidence each. Ready to send: no item below 2 and average at least 2.3. Version 1 of a deck has no baseline: write "chưa đo" for before, never invent a score.
+Automatic fails: text overflows or clips on any render; a figure differs from its source; an identity element missing; body text below the approved size; a slide that only a speaker can explain.
+Anchors: if `references/anchors/` holds slides rated 1, 2 and 3 (chosen by the owner), view them before scoring and score against them; until then score against the approved version and say no anchors were used. Measured numbers (`do_co_chu.py`, `contrast.py`) are evidence for a score, not the score; a low number needs an explanation, not padding.
+Adapted from the visual scorecard of majidmanzarpour/threejs-game-skills (MIT); no text copied.
+
 ## 4. Lessons from the previous review (11/2026)
 - **"Has an embedded font file" ≠ correct.** The v6/v7 review only checked `.fntdata` presence and passed it; it was truncated Inter labelled Be Vietnam Pro and the user's PowerPoint broke. Always read the EOT payload (`payload = b[eotsize - fontdatasize : eotsize]`) and its cmap.
 - **Changing frame size requires normalising font size.** A 10" template (Slidesgo) at 12pt ≈ 16pt on 13.33". Compare decks of different frames by normalised size.
@@ -40,5 +46,6 @@ When judging approved vs new on visual quality (items 6-11), render both, label 
 
 ## 5. Reporting
 - Write into the deck's review doc (one new section per version); each issue: slide, measured state, proposed fix, source.
+- Report concrete defects with their measurement; never endorse or re-score the builder's own self-check. One review per version: the building thread fixes, the next version gets a new review, no review of the review.
 - Send the fix list to the building thread (the session's messaging tool or the coordinator); never edit that thread's files.
 - Tell the user in ≤ 120 words: ready to send to organisers or not, what the user must do themselves (test in real PowerPoint, pick Morph/Fade), link to the doc.

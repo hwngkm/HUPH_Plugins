@@ -1,7 +1,7 @@
 {
   "research-methods-kit": {
-    "version": "0.4.13",
-    "sha256": "2a92223c85fb253a5323fe22facdf4ba9f5e40ac2b80288a0a3364440b8c015c"
+    "version": "0.4.14",
+    "sha256": "7167cf18e7f4079be30c8e2ccc70d3c20a982d3ad2d78db2f688568741355763"
   },
   "eng-product-kit": {
     "version": "0.7.11",
@@ -16,7 +16,7 @@
     "sha256": "ef3ad27226f2df67509d2749f64ac85eae7d9a33eb40f0a4f15b6cf2e93e8739"
   },
   "vn-research-design-kit": {
-    "version": "0.8.8",
-    "sha256": "3f090c9951bacab63a76f1f1b598d31f44a8909d46d912e1ed11de40b6379bff"
+    "version": "0.8.9",
+    "sha256": "780c8d00f16ef51f6d6ab85e58a38a5e7014891c2a829e590b775412fcf7d70c"
   }
 }

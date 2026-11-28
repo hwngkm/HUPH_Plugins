@@ -25,7 +25,7 @@ Get the text of papers to read, legally, with a manifest of what was and was not
 4. Report per paper: status, version, licence. For gaps:
    - `oa_blocked`: an open copy exists but the host refuses scripts. Open `source_url` in the browser (Claude in Chrome or the built-in browser, then read the page text), or ask the user to download it.
    - `closed`: no legal open copy. Offer: the user's library or institutional access, the PubMed connector (`get_full_text_article`, PMC open access only), the author's repository or ResearchGate request, or reading the abstract only and saying so.
-   - `lookup_error`: a service failed; rerun before concluding anything.
+   - `lookup_error`: a service failed; rerun before concluding anything. Classify first: a timeout, 429 or 5xx is transient, so rerun only the failed lines, at most twice, minutes apart; a 401 or 403 from an API is access, not absence, so check the email or key (say whether it is set, never print it) instead of calling the paper closed. After the retries a line stays `lookup_error` in the report, never silently becomes `closed` or `not_found`, and is never replaced by a lower-grade source without saying so.
    - `short_document`: the PDF is 1 to 2 pages (record sheet, abstract, cover); the article itself was not obtained, often print only for older Vietnamese journals.
    - `link_broken`: the publisher's own PDF link returns 404, or an open-access paper's DOI is dead (old VJOL prefix 10.3125 lands on the PKP home page or 404); search the journal's current site or vjol.info by title in the browser, ask the journal, or find another copy.
    - `not_found`: identifier not resolved; check it with claim-verification (verify_refs.py).
