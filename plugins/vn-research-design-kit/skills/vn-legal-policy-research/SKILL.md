@@ -27,6 +27,9 @@ Run this skill before any output (paper, đề cương, slide, poster, report, p
 `loại, số/ký hiệu, ngày ban hành, cơ quan ban hành, người ký, trích yếu, ngày hiệu lực, tình trạng (còn hiệu lực / hết hiệu lực / hết hiệu lực một phần / chưa có hiệu lực), sửa đổi bởi, thay thế bởi, hướng dẫn bởi, URL official, ngày tra cứu`.
 - Status is as of the lookup date; say that date. Check amendments and replacements, not just the original (e.g. Luật 64/2025/QH15 took effect 01/4/2025 and was amended by Luật 87/2025/QH15; a later replacement law may be in draft).
 - Cite the consolidated text (văn bản hợp nhất) when one exists, with its own number.
+- Omnibus amending decrees ("sửa đổi, bổ sung các Nghị định có liên quan đến...") often do not name each amended decree in their title: Nghị định 392/2026/NĐ-CP, titled only for an ninh, trật tự, has Chương VII amending Nghị định 356/2025/NĐ-CP on personal data. Search amendments by the amended document's number (`"356/2025/NĐ-CP" sửa đổi`), then read the chương headings and the transition article of each hit in the official file.
+- A claim that a document is or is not amended, from the user, an earlier note or a secondary site, is a lead, not a finding: confirm or refute it in the official text before changing a citation or the registry, and say which file you read.
+- Official site blocked from the sandbox: open the Công báo page in a browser (the user's device browser if available) and read its signed .docx or .pdf there; quote the chương heading and điều numbers.
 - Can't confirm status from an official source -> write "tình trạng hiệu lực: [TBD], cần kiểm tra trên vbpl.vn" rather than guessing.
 
 ## 4. Citing

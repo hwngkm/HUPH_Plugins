@@ -5,7 +5,7 @@ Bản đầy đủ hơn nằm ở project claude.ai "Xây dựng plugin cá nhâ
 ## Phiên bản
 
 | Plugin | Nguồn (src/) | Bản build (plugins/) |
-| vn-research-design-kit | 0.8.14 | 0.8.14 |
+| vn-research-design-kit | 0.8.15 | 0.8.15 |
 | research-methods-kit | 0.4.16 | 0.4.16 |
 | eng-product-kit | 0.7.13 | 0.7.13 |
 | eng-product-kit | 0.7.11 | 0.7.11 |
@@ -62,6 +62,7 @@ Version vn = kim với minor + 1, giữ patch.
 - Đường dẫn `../<skill>/` trong SKILL.md gãy khi cài skill lẻ: build kiểm đường dẫn nằm trong cùng kit, make_skill_zips.py báo skill cần tải kèm; skill mới gọi skill khác bằng "Call the Skill tool with".
 - Phép thử trên dữ liệu thật bắt được lỗi mà --help và compile không bắt (loại kiểm gõ sai, thiếu trường, regex khớp nhầm thân bài): mỗi script chính cần ít nhất một phép thử chức năng.
 - PyYAML không báo khoá trùng trong frontmatter, trình cài `npx skills` thì báo: skillcheck.py kiểm khoá trùng.
+- Nghị định sửa đổi gộp nhiều nghị định thường không ghi tên từng nghị định bị sửa trong trích yếu (392/2026 sửa 356/2025 ở Chương VII): tra theo số hiệu văn bản bị sửa và đọc tiêu đề chương trong bản gốc; nhận định của người dùng hay ghi chú cũ đều phải đối chiếu bản gốc trước khi sửa.
 
 ## Lịch sử phiên tự cải tiến
 
