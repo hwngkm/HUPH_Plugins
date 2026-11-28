@@ -1,22 +1,22 @@
 {
   "research-methods-kit": {
-    "version": "0.4.15",
-    "sha256": "5dfeee723140d10ebbae513da4fe08109abd4761abffdb7527966336476f4278"
+    "version": "0.4.16",
+    "sha256": "814104e247f7211d5b416604b31d7da5a4d9cb2c06bcbc6a4415fa7073591f65"
   },
   "eng-product-kit": {
-    "version": "0.7.12",
-    "sha256": "18730d6338eb8aca8169ef1af1bbc5eb6d0c169f6ff306a2ca03eac3154f0ad1"
+    "version": "0.7.13",
+    "sha256": "5495678b944377b090afed0b05ddb15c262786ef32a2065786a6d6287f9c5270"
   },
   "architecture-design-kit": {
     "version": "0.2.17",
     "sha256": "3b901e374ba86d6793c42bb28e37c88e02aa7094caaddcc8fcd2348eca18b826"
   },
   "ai-leadership-governance-kit": {
-    "version": "0.1.9",
-    "sha256": "87e561a97064ffef59963af4a86d928eae6504437c92d0005656207e75b6c51c"
+    "version": "0.1.10",
+    "sha256": "707d75832c7069b9f8cfc50c8ffc000bab89c8fd889ba4ce7d6e46d22d23e037"
   },
   "vn-research-design-kit": {
-    "version": "0.8.12",
-    "sha256": "b7081476f1acf552d450ca8eb175d0b8c283500ef3b4af7f2f94b5950b7f4a15"
+    "version": "0.8.13",
+    "sha256": "7feee6c6fc3569bb12a64ed5cd5a5c2cac83532646b537bce683dad8e75a3774"
   }
 }
