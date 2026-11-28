@@ -18,7 +18,7 @@ No scenario that passed on old failed on new.
 
 ## Open items
 
-- S7, resolved the same day: neither run confirmed that Nghị định 392/2026/NĐ-CP amends Nghị định 356/2025/NĐ-CP, because the title of 392 speaks only of an ninh, trật tự. A later lookup found Công báo số 566 listing 392 and its Điều 42, 45 and 49 khoản 3 dealing with 356 (cross-border transfer, impact assessment updates, transition). The registry entry stands. Lesson for the skill: search amendments by the amended number, not only by title.
+- S7, resolved the same day: neither run confirmed that Nghị định 392/2026/NĐ-CP amends Nghị định 356/2025/NĐ-CP, because the title of 392 speaks only of an ninh, trật tự. The signed .docx on congbao.chinhphu.vn (Công báo số 566) has Chương VII headed as amending Nghị định số 356/2025/NĐ-CP, Điều 42 to 47, and Điều 49 khoản 3 on its transition (cross-border transfer, impact assessment updates, transition). The registry entry stands. Lesson for the skill: search amendments by the amended number, not only by title.
 - S7: the date of Nghị định 356/2025/NĐ-CP differs between sources (31/12/2025 in the official .doc, 30/12/2025 on a provincial portal).
 - S4: rerun where Crossref and PubMed are reachable, or with stubbed lookups.
 - S9: consider an assumptions path in step 1 when the user says "tự chọn" or gives only a source.

@@ -5,7 +5,7 @@ Bản đầy đủ hơn nằm ở project claude.ai "Xây dựng plugin cá nhâ
 ## Phiên bản
 
 | Plugin | Nguồn (src/) | Bản build (plugins/) |
-| vn-research-design-kit | 0.8.13 | 0.8.13 |
+| vn-research-design-kit | 0.8.14 | 0.8.14 |
 | research-methods-kit | 0.4.16 | 0.4.16 |
 | eng-product-kit | 0.7.13 | 0.7.13 |
 | eng-product-kit | 0.7.11 | 0.7.11 |
