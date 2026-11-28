@@ -1,6 +1,6 @@
 # Starting registry: Vietnamese laws often needed (as of 24/11/2026)
 
-Starting points only. Before citing, re-check status, amendments and consolidated text (văn bản hợp nhất) on an official source and record the lookup date. Add new documents here only after verifying them.
+Starting points only. Before citing, re-check status, amendments and consolidated text (văn bản hợp nhất) on an official source and record the lookup date. Add new documents here only after verifying them. After re-checking a row on an official source, write "checked dd/mm/yyyy" in its Notes; `tools/check_registry_age.py` (run by the build) lists rows not re-checked for 90 days. Update a row as soon as a lookup finds it amended, replaced, repealed or expired, and before 01/01 and 01/7 and after each Quốc hội session.
 
 ## Documents and format
 | Document | Issued / effective | Notes |

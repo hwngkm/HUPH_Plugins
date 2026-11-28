@@ -89,6 +89,10 @@ def main():
     r = subprocess.run([sys.executable, str(WORK / "run_tests.py")], capture_output=True, text=True)
     if r.returncode:
         fail("script tests:\n" + (r.stdout + r.stderr)[-1500:])
+    # reminder only: law registry rows not re-checked for 90 days
+    r = subprocess.run([sys.executable, str(WORK / "check_registry_age.py")], capture_output=True, text=True)
+    if r.stdout.strip() != "clean":
+        print("NOTE " + r.stdout.strip())
     seen, budget, user_invoked = {}, {}, []
     for k in kits:
         for sk in (BUILD / k / "skills").glob("*/SKILL.md"):
