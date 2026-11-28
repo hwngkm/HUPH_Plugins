@@ -4,7 +4,7 @@ Bộ này gồm 5 plugin, 59 skill và 43 script Python. Chỉ dùng trong nhóm
 
 | Plugin | Phiên bản | Số skill | Dùng cho |
 |---|---|---|---|
-| vn-research-design-kit.plugin | 0.8.10 | 13 | Viết bài báo và luận văn, văn phong khoa học tiếng Việt, slide và poster, kiểm chứng trích dẫn (gồm bài bị rút, expression of concern, đính chính), tra văn bản pháp luật, thể thức Nghị định 30/2020, bỏ ký tự AI |
+| vn-research-design-kit.plugin | 0.8.11 | 14 | Viết bài báo và luận văn, văn phong khoa học tiếng Việt, slide và poster, kịch bản và storyboard video, kiểm chứng trích dẫn (gồm bài bị rút, expression of concern, đính chính), tra văn bản pháp luật, thể thức Nghị định 30/2020, bỏ ký tự AI |
 | research-methods-kit.plugin | 0.4.14 | 12 | Câu hỏi và thiết kế nghiên cứu, cỡ mẫu, bộ công cụ, đạo đức, kế hoạch phân tích, tổng quan hệ thống, thẩm định chất lượng và đọc kỹ một bài theo ba lượt, bản đồ trích dẫn, tự tải toàn văn bài báo |
 | eng-product-kit.plugin | 0.7.11 | 18 | Thiết kế agent và harness, dữ liệu, MLOps, DevOps, bảo mật, BA và quản lý dự án, tài chính dự án công nghệ |
 | architecture-design-kit.plugin | 0.2.17 | 7 | Sơ đồ kiến trúc, sơ đồ tĩnh nhiều loại, sơ đồ tương tác, C4, ADR, onboarding codebase, sơ đồ trạng thái pipeline |
