@@ -54,6 +54,19 @@ Do not copy GPL-3 code into this kit; reuse ideas and data sources only.
 | Plans | Free: up to 20 inputs, 2 maps, 100 articles per map, monthly alerts; Pro USD 10 per month: unlimited, filters, Zotero sync (third-party summaries of litmaps.com/pricing, checked Aug to Oct 2026) | no limits; runs locally on open data |
 Not adopted: account, shared workspaces, Zotero sync. Litmaps' exact ranking formula and falloff curve are not published, so this skill uses plain counts and says so.
 
+## 6. How Connected Papers works (studied 29/11/2026) and what this skill took from it
+Sources: connectedpapers.com/about (read in a browser, the site needs JavaScript); github.com/ConnectedPapers, which shows two public repositories: `connectedpapers-js` and `zahlen` (a fork of a data structures course repo, not related to the product). The full repository list is closed to automated reading, so other repositories may exist.
+| Connected Papers | How it works (source) | In this skill |
+|---|---|---|
+| Graph around one origin paper | analyses about 50,000 papers and keeps the few dozen with the strongest connections to the origin (about page) | `--origin`, default 40 kept; pool is first order plus the most co-cited papers, far smaller than 50,000 |
+| Similarity, not a citation tree | papers that never cite each other can be close; metric "based on" co-citation and bibliographic coupling, papers with overlapping citations and references treated as related (about page) | score = coupling / sqrt(refs origin x refs other) + co-citation / sqrt(citing works scanned x citations of other); equal weights because the real formula is not published |
+| Layout | force directed graph that clusters similar papers and pushes dissimilar ones apart (about page) | existing force layouts (2D spring, 3D force) plus Louvain clusters |
+| Path to origin | on selecting a node, the shortest path to the origin in similarity space is highlighted (about page) | `path_to_origin` per node, distance 1 / combined edge weight; drawn on hover in the 3D map, listed in drawers and report |
+| Data | Semantic Scholar paper corpus, ODC-BY (about page) | OpenAlex (CC0) for links, Semantic Scholar for TLDR, embeddings and influential citations |
+| Prior and Derivative works | lists in the web app (not described on the about page, not verified here) | the existing top cited and top citing suggestion tables |
+| API | `connectedpapers-js` (MIT, TypeScript, 16 stars, read 29/11/2026): `getGraph({paper_id, fresh_only})`, `getRemainingUsages()`, `getFreeAccessPapers()`, async iterator with build progress; paper ids are Semantic Scholar SHA ids; statuses BAD_ID, NOT_IN_DB, OLD_GRAPH, FRESH_GRAPH, IN_PROGRESS, QUEUED, BAD_TOKEN, OUT_OF_REQUESTS, OVERLOADED; graphs older than 30 days can be rebuilt; a graph opened in the last 30 days does not use quota again; default 5 builds per minute per key; keys by request to the company (README) | not wrapped: it needs a private key and the graph schema is not documented; the open pipeline above needs no key |
+Not adopted: accounts and saved graphs. No code from either repository was copied.
+
 ## References
 1. Hirt J, Nordhausen T, Fuerst T, Ewald H, Appenzeller-Herzog C; TARCiS study group. Guidance on terminology, application, and reporting of citation searching: the TARCiS statement. BMJ. 2024;385:e078384. doi:10.1136/bmj-2023-078384
 2. Hirt J, Nordhausen T, Appenzeller-Herzog C, Ewald H. Citation tracking for systematic literature searching: a scoping review. Res Synth Methods. 2023;14(4):563-79. doi:10.1002/jrsm.1635
@@ -69,4 +82,4 @@ Not adopted: account, shared workspaces, Zotero sync. Litmaps' exact ranking for
 12. Heldens S, Sclocco A, Dreuning H, van Werkhoven B, Hijma P, Maassen J, et al. litstudy: a Python package for literature reviews. SoftwareX. 2022;20:101207. doi:10.1016/j.softx.2022.101207
 13. Aria M, Cuccurullo C. bibliometrix: an R-tool for comprehensive science mapping analysis. J Informetr. 2017;11(4):959-75. doi:10.1016/j.joi.2017.08.007
 14. van Eck NJ, Waltman L. Software survey: VOSviewer, a computer program for bibliometric mapping. Scientometrics. 2010;84(2):523-38. doi:10.1007/s11192-009-0146-3
-Web sources: Litmaps help centre (docs.litmaps.com: database FAQ, search and explore algorithms, visualisation axes) read 2026-11-25; OpenAlex authentication and FWCI help pages (developers.openalex.org, help.openalex.org); Semantic Scholar API overview (semanticscholar.org/product/api); NIH iCite help (support.icite.nih.gov); VOSviewer file types (app.vosviewer.com/docs); repository LICENSE files read 2026-11-24.
+Web sources: connectedpapers.com/about and github.com/ConnectedPapers/connectedpapers-js README read 2026-11-29; Litmaps help centre (docs.litmaps.com: database FAQ, search and explore algorithms, visualisation axes) read 2026-11-25; OpenAlex authentication and FWCI help pages (developers.openalex.org, help.openalex.org); Semantic Scholar API overview (semanticscholar.org/product/api); NIH iCite help (support.icite.nih.gov); VOSviewer file types (app.vosviewer.com/docs); repository LICENSE files read 2026-11-24.

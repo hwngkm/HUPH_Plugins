@@ -1,11 +1,11 @@
-# Bộ plugin nghiên cứu và kỹ thuật (bản dùng nội bộ, 28/11/2026)
+# Bộ plugin nghiên cứu và kỹ thuật (bản dùng nội bộ, 29/11/2026)
 
 Bộ này gồm 5 plugin, 59 skill và 43 script Python. Chỉ dùng trong nhóm, không đăng công khai. Dùng được với Claude (Code, Cowork, Desktop, claude.ai), Antigravity, Gemini CLI và các agent đọc chuẩn Agent Skills (Codex, Cursor, GitHub Copilot, Windsurf, Kiro, Cline).
 
 | Plugin | Phiên bản | Số skill | Dùng cho |
 |---|---|---|---|
 | vn-research-design-kit.plugin | 0.8.16 | 14 | Viết bài báo và luận văn, văn phong khoa học tiếng Việt, slide và poster, kịch bản và storyboard video, kiểm chứng trích dẫn (gồm bài bị rút, expression of concern, đính chính), tra văn bản pháp luật, thể thức Nghị định 30/2020, bỏ ký tự AI |
-| research-methods-kit.plugin | 0.4.17 | 12 | Câu hỏi và thiết kế nghiên cứu, cỡ mẫu, bộ công cụ, đạo đức, kế hoạch phân tích, tổng quan hệ thống, thẩm định chất lượng và đọc kỹ một bài theo ba lượt, bản đồ trích dẫn, tự tải toàn văn bài báo |
+| research-methods-kit.plugin | 0.4.18 | 12 | Câu hỏi và thiết kế nghiên cứu, cỡ mẫu, bộ công cụ, đạo đức, kế hoạch phân tích, tổng quan hệ thống, thẩm định chất lượng và đọc kỹ một bài theo ba lượt, bản đồ trích dẫn, tự tải toàn văn bài báo |
 | eng-product-kit.plugin | 0.7.13 | 18 | Thiết kế agent và harness, dữ liệu, MLOps, DevOps, bảo mật, BA và quản lý dự án, tài chính dự án công nghệ |
 | architecture-design-kit.plugin | 0.2.17 | 7 | Sơ đồ kiến trúc, sơ đồ tĩnh nhiều loại, sơ đồ tương tác, C4, ADR, onboarding codebase, sơ đồ trạng thái pipeline |
 | ai-leadership-governance-kit.plugin | 0.1.10 | 8 | Quản trị và tuân thủ AI, kiểm toán AI, an toàn AI, sự cố AI, chiến lược AI, đào tạo năng lực AI |

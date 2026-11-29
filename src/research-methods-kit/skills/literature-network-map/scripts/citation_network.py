@@ -5,6 +5,7 @@ CSV node and edge tables, GraphML (Gephi), VOSviewer map and network files, and 
 
 Usage
   citation_network.py - OUTDIR --query "dengue knowledge attitude practice Vietnam" --n 30
+  citation_network.py - OUTDIR --origin 10.1136/bmj.n71 [--origin-n 40]   (Connected Papers style)
   citation_network.py refs.txt OUTDIR [--resolve-titles] [--top 15] [--max-citing 2000]
                       [--no-s2] [--no-icite] [--sim-floor 0.80] [--sim-k 3] [--title "..."]
 Input: one reference per line (any style) with a DOI, a PMID ("PMID: 123"), an OpenAlex id
@@ -226,6 +227,69 @@ def resolve(items, resolve_titles):
     return items
 
 
+# ---------- origin mode (Connected Papers style) ----------
+def origin_items(args):
+    """One origin paper: rank the papers around it by similarity to it (co-citation plus
+    bibliographic coupling, as Connected Papers describes its graph) and return the origin and the
+    top --origin-n as the input set. Writes origin_candidates.csv with every scored candidate."""
+    v = args.origin.strip()
+    m_doi, m_pm, m_oa = DOI_RE.search(v), PMID_RE.search(v) or re.fullmatch(r"\d{5,9}", v), OAID_RE.search(v)
+    if m_oa:
+        found = fetch_works("openalex", [m_oa.group(1)])
+    elif m_doi:
+        found = fetch_works("doi", [m_doi.group(0).rstrip(".,;)]}").lower()])
+    elif m_pm:
+        found = fetch_works("pmid", [m_pm.group(1) if m_pm.groups() else m_pm.group(0)])
+    else:
+        sys.exit("--origin needs a DOI, a PMID or an OpenAlex id (W...)")
+    if not found:
+        sys.exit("origin paper not found in OpenAlex: " + v)
+    o = found[0]
+    oid = o["id"]
+    R = set(o.get("referenced_works") or [])
+    C = fetch_citing([oid], args.max_citing)
+    log(f"origin: {clean(o.get('display_name'))[:80]} ({o.get('publication_year')}); {len(R)} references, "
+        f"{len(C)} citing works scanned (cap {args.max_citing}, OpenAlex counts {o.get('cited_by_count')})")
+    # co-citation with the origin: how many citing works also cite x (reaches second-order papers)
+    cocit = Counter(r for c in C for r in (c.get("referenced_works") or []) if r != oid)
+    pool = {c["id"]: c for c in C}
+    need = [x for x in list(R) + [k for k, _ in cocit.most_common(args.origin_pool)] if x not in pool and x != oid]
+    for w in fetch_works("openalex", [short(x) for x in dict.fromkeys(need)]):
+        pool[w["id"]] = w
+    rows = []
+    for k, w in pool.items():
+        refs = set(w.get("referenced_works") or [])
+        cp, co = len(R & refs), cocit.get(k, 0)
+        if cp + co < args.min_shared:
+            continue
+        cpn = cp / math.sqrt(len(R) * len(refs)) if cp else 0.0
+        con = co / math.sqrt(len(C) * max(w.get("cited_by_count") or 0, co)) if co else 0.0
+        rel = "cites origin" if oid in refs else "cited by origin" if k in R else "second order"
+        rows.append({"id": k, "work": w, "coupling": cp, "cocitation": co, "coupling_w": round(cpn, 4),
+                     "cocitation_w": round(con, 4), "score": round(cpn + con, 4), "relation": rel})
+    rows.sort(key=lambda r: (-r["score"], -(r["coupling"] + r["cocitation"])))
+    chosen = rows[:args.origin_n]
+    log(f"origin pool: {len(pool)} works with reference lists, {len(rows)} share at least {args.min_shared} "
+        f"references or co-citations with the origin; kept {len(chosen)}")
+    with open(os.path.join(args.out, "origin_candidates.csv"), "w", newline="", encoding="utf-8") as f:
+        wr = csv.writer(f)
+        wr.writerow(["rank", "kept", "openalex", "year", "title", "doi", "relation", "shared_refs", "co_cited", "coupling_w", "cocitation_w", "score"])
+        for i, r in enumerate(rows, 1):
+            w = r["work"]
+            wr.writerow([i, int(i <= args.origin_n), short(r["id"]), w.get("publication_year"), clean(w.get("display_name") or ""),
+                         (w.get("doi") or "").replace("https://doi.org/", ""), r["relation"], r["coupling"], r["cocitation"],
+                         r["coupling_w"], r["cocitation_w"], r["score"]])
+    args._origin = {"id": oid, "refs": len(R), "citing": len(C), "pool": len(pool), "scored": len(rows),
+                    "scores": {r["id"]: r for r in chosen}}
+    items = [{"n": 1, "line": o.get("display_name") or "", "work": o, "how": "origin"}]
+    # citing works were fetched with few fields; fetch the kept ones in full
+    full = {w["id"]: w for w in fetch_works("openalex", [short(r["id"]) for r in chosen if "authorships" not in r["work"]])}
+    for i, r in enumerate(chosen, 2):
+        w = full.get(r["id"], r["work"])
+        items.append({"n": i, "line": w.get("display_name") or "", "work": w, "how": "origin-similar"})
+    return items
+
+
 # ---------- enrichment ----------
 def fetch_citing(seed_ids, cap, newest_first=False):
     """Works citing any seed: id, year, title, references. Cursor paging, capped."""
@@ -388,7 +452,10 @@ def layout(G):
         if len(nodes) == 1:
             p = {next(iter(nodes)): (0.5, 0.5)}
         else:
-            p = nx.kamada_kawai_layout(H, weight=None) if len(nodes) <= 120 else nx.spring_layout(H, seed=42)
+            try:  # kamada_kawai needs scipy; without it fall back to a seeded spring layout
+                p = nx.kamada_kawai_layout(H, weight=None) if len(nodes) <= 120 else nx.spring_layout(H, seed=42)
+            except ImportError:
+                p = nx.spring_layout(H, seed=42)
             p = nx.spring_layout(H, pos=p, weight="weight", seed=42, iterations=60, k=1.2 / math.sqrt(len(nodes)))
         xs = [v[0] for v in p.values()]; ys = [v[1] for v in p.values()]
         sx = (max(xs) - min(xs)) or 1; sy = (max(ys) - min(ys)) or 1
@@ -427,7 +494,9 @@ def layout3d(G, scale=180.0):
 
 
 def build(args):
-    if args.query:
+    if getattr(args, "origin", None):
+        items = origin_items(args)
+    elif args.query:
         r = get(oa_url("/works", search=args.query, filter="type:article|review", select=SELECT, per_page=min(args.n, 100))) or {}
         items = [{"n": i + 1, "line": w.get("display_name") or "", "work": w, "how": "query"} for i, w in enumerate(r.get("results", []))]
         log(f"query seeds: {len(items)} works for '{args.query}' (OpenAlex relevance order)")
@@ -560,6 +629,15 @@ def build(args):
     cl = {n: i + 1 for i, c in enumerate(comms) for n in c}
     pos = layout(G)
     pos3 = layout3d(G)
+    # Connected Papers highlights the shortest path from each paper to the origin in similarity
+    # space; here the distance of an edge is 1 / combined weight
+    org = getattr(args, "_origin", None)
+    paths = {}
+    if org and org["id"] in G:
+        H = nx.Graph()
+        H.add_weighted_edges_from(((a, b, 1.0 / d["weight"]) for a, b, d in G.edges(data=True) if d["weight"] > 0), weight="dist")
+        if org["id"] in H:
+            paths = nx.single_source_dijkstra_path(H, org["id"], weight="dist")
     local_in = Counter(b for a, b, t, *_ in edges if t == "cites")
     local_in_seed = Counter(b for a, b, t, *_ in edges if t == "cites" and a in seeds)
     local_out = Counter(a for a, b, t, *_ in edges if t == "cites")
@@ -593,6 +671,11 @@ def build(args):
             "refs_n": w.get("referenced_works_count"), "local_in": local_in[k], "local_in_seeds": local_in_seed[k], "local_out": local_out[k],
             "suggest_score": ref_count.get(k) if role[k] == "top-cited" else citing_count.get(k) if role[k] == "top-citing" else coauthor_count.get(k) if role[k] == "co-author" else None,
             "cites_per_year": round(w.get("cited_by_count", 0) / max(1, int(time.strftime("%Y")) - (w.get("publication_year") or int(time.strftime("%Y"))) + 1), 1) if w.get("publication_year") else None,
+            "origin": bool(org) and k == org["id"],
+            "origin_score": (org["scores"].get(k) or {}).get("score") if org else None,
+            "origin_shared_refs": (org["scores"].get(k) or {}).get("coupling") if org else None,
+            "origin_co_cited": (org["scores"].get(k) or {}).get("cocitation") if org else None,
+            "path_to_origin": [short(x) for x in reversed(paths[k])] if k in paths and k != (org or {}).get("id") else [],
             "x": round(float(pos[k][0]), 4), "y": round(float(pos[k][1]), 4),
             "x3": pos3[k][0], "y3": pos3[k][1], "z3": pos3[k][2],
         })
@@ -611,6 +694,9 @@ def build(args):
                         "n_inputs_cited": sum(1 for r in w.get("referenced_works") or [] if r in seeds)} for w in citing], "s2": bool(s2), "icite": bool(ic),
             "unmatched": [clean(it["line"]) for it in unmatched],
             "matched_by_title": [it["n"] for it in items if it.get("how") == "title"]}
+    if org:
+        meta["origin"] = {"id": short(org["id"]), "refs": org["refs"], "citing": org["citing"], "pool": org["pool"],
+                          "scored": org["scored"], "kept": len(org["scores"])}
     return {"meta": meta, "nodes": nodes, "edges": E, "clusters": clusters}, nb
 
 
@@ -619,13 +705,14 @@ def write_tables(net, out):
     with open(os.path.join(out, "nodes.csv"), "w", newline="", encoding="utf-8") as f:
         cols = [k for k in net["nodes"][0] if k not in ("x", "y", "x3", "y3", "z3")]
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
-        w.writeheader(); w.writerows(net["nodes"])
+        w.writeheader()
+        w.writerows({k: (" ".join(v) if isinstance(v, list) else v) for k, v in n.items()} for n in net["nodes"])
     with open(os.path.join(out, "edges.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["source", "target", "type", "weight", "value"])
         w.writeheader(); w.writerows(net["edges"])
     G = nx.MultiDiGraph()
     for n in net["nodes"]:
-        G.add_node(n["id"], **{k: ("" if v is None else v) for k, v in n.items() if k != "id"})
+        G.add_node(n["id"], **{k: ("" if v is None else " ".join(v) if isinstance(v, list) else v) for k, v in n.items() if k != "id"})
     for e in net["edges"]:
         G.add_edge(e["source"], e["target"], type=e["type"], weight=e["weight"])
     nx.write_graphml(G, os.path.join(out, "network.graphml"))
@@ -662,6 +749,21 @@ def write_report(net, out):
     L = [f"# Bản đồ trích dẫn: {m['title'] or 'danh mục tài liệu'}", "",
          f"Tạo ngày {m['generated']}. Nguồn: OpenAlex (CC0){', Semantic Scholar' if m['s2'] else ''}{', NIH iCite' if m['icite'] else ''}. "
          f"Khớp {m['n_seeds']}/{m['n_input']} tài liệu đầu vào; {m['n_citing']} bài trích dẫn các tài liệu này được quét (giới hạn {m['max_citing']}).", ""]
+    if m.get("origin"):
+        og = m["origin"]
+        on = next((n for n in N if n.get("origin")), None)
+        L += ["## Đồ thị quanh một bài gốc (kiểu Connected Papers)", "",
+              f"Bài gốc (TL 1): {on['first_author'] if on else ''} {on['year'] if on else ''}. {on['title'] if on else og['id']}.", "",
+              f"Ứng viên: {og['refs']} tài liệu tham khảo của bài gốc, {og['citing']} bài trích bài gốc, và các bài hay được trích cùng bài gốc; "
+              f"{og['pool']} bài có danh mục tham khảo, {og['scored']} bài chung từ 2 tài liệu tham khảo hoặc 2 lần được trích cùng trở lên, giữ {og['kept']} bài giống bài gốc nhất. "
+              "Điểm giống = ghép cặp thư mục chuẩn hoá (chung / căn(TL bài gốc x TL bài kia)) cộng đồng trích dẫn chuẩn hoá (trích cùng / căn(bài trích bài gốc đã quét x tổng trích dẫn bài kia)). "
+              "Connected Papers không công bố công thức và quét khoảng 50.000 bài mỗi đồ thị, nên danh sách sẽ khác của họ; toàn bộ ứng viên và điểm nằm trong origin_candidates.csv.", "",
+              "| TL | Năm | Tác giả đầu | Tên bài | TL chung | Trích cùng | Điểm giống | Đường tới bài gốc |", "|---|---|---|---|---|---|---|---|"]
+        byid = {n["id"]: n for n in N}
+        for n in sorted([n for n in N if n.get("origin_score") is not None], key=lambda x: -x["origin_score"]):
+            path = ", ".join(f"TL {byid[p]['ref']}" if byid.get(p, {}).get("ref") else p for p in n["path_to_origin"][1:-1]) or "trực tiếp"
+            L.append(f"| {n['ref']} | {n['year']} | {n['first_author']} | {n['title'][:70]}{tags(n)} | {n['origin_shared_refs']} | {n['origin_co_cited']} | {n['origin_score']:.3f} | {path} |")
+        L += ["", "Hai bảng gợi ý bên dưới tương ứng với Prior works (bài được nhiều bài trên đồ thị trích, thường là nền tảng) và Derivative works (bài trích nhiều bài trên đồ thị, thường là tổng quan) của Connected Papers.", ""]
     if m["matched_by_title"]:
         L.append(f"Khớp theo tên bài (không có DOI/PMID), cần kiểm lại: tài liệu số {', '.join(map(str, m['matched_by_title']))}.\n")
     if m["unmatched"]:
@@ -842,6 +944,7 @@ function show(n){
   const list = (t,lab) => {const r=rel.filter(e=>e.type===t); if(!r.length) return ""; return `<p><b>${lab}</b><br>`+r.map(e=>{const o=e.source===n.id?e.target:e.source; const dir=t==="cites"?(e.source===n.id?"trích ":"được trích bởi "):""; return dir+nm(o)+(t==="cites"?"":` (${t==="similar"?"cos "+e.value:e.value})`)}).join("<br>")+"</p>"};
   document.getElementById("panel").innerHTML = `
   <p class="small">${{seed:"Trong danh mục"+(n.ref?" (TL "+n.ref+")":""),"top-cited":"Gợi ý: được "+n.suggest_score+" tài liệu đầu vào trích","top-citing":"Gợi ý: trích "+n.suggest_score+" tài liệu đầu vào","co-author":"Gợi ý: có "+n.suggest_score+" tác giả chung với danh mục"}[n.role]}${n.retracted?' <b style="color:#d1495b">ĐÃ THU HỒI</b>':""}${n.concern?' <b style="color:#d1495b">EXPRESSION OF CONCERN</b>':""}${n.corrected?' <b>CÓ ĐÍNH CHÍNH</b>':""}</p>${n.notices?`<p class="small">Thông báo (Crossref): ${esc(n.notices)}</p>`:""}
+  ${n.origin?'<p class="small"><b>Bài gốc</b> của đồ thị</p>':n.origin_score!=null?`<p class="small">Giống bài gốc: điểm ${num(n.origin_score,3)}, ${n.origin_shared_refs} TL chung, ${n.origin_co_cited} lần được trích cùng${n.path_to_origin.length>2?". Đường gần nhất tới bài gốc qua "+n.path_to_origin.slice(1,-1).map(nm).join(", "):""}</p>`:""}
   <h2 style="font-size:17px;margin:4px 0 8px">${esc(n.title)}</h2>
   <p>${esc(n.first_author)}${n.n_authors>1?" và cộng sự":""}, ${n.year||""}. ${esc(n.venue||"")}</p>
   ${n.tldr?`<p class="small">TLDR (Semantic Scholar): ${esc(n.tldr)}</p>`:""}
@@ -964,6 +1067,9 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--query", help="start from an OpenAlex search instead of a reference list")
     ap.add_argument("--n", type=int, default=30, help="number of query seeds")
+    ap.add_argument("--origin", help="Connected Papers style: one paper (DOI, PMID or OpenAlex id); the map is the papers most similar to it by co-citation and bibliographic coupling")
+    ap.add_argument("--origin-n", type=int, default=40, help="papers kept around the origin (Connected Papers shows a few dozen)")
+    ap.add_argument("--origin-pool", type=int, default=300, help="most co-cited papers whose reference lists are fetched as extra candidates")
     ap.add_argument("--resolve-titles", action="store_true")
     ap.add_argument("--top", type=int, default=15); ap.add_argument("--max-citing", type=int, default=2000)
     ap.add_argument("--min-shared", type=int, default=2)
@@ -976,10 +1082,12 @@ def main():
     ap.add_argument("--since", help="monitor mode: a previous output folder; lists works that are new since that run")
     ap.add_argument("--lib", default="inline", help="3D library: 'inline' (offline file) or a URL or relative path")
     a = ap.parse_args()
+    if a.refs != "-" and a.origin:
+        ap.error("--origin starts from one paper: give '-' instead of a reference file")
     if a.refs != "-" and not os.path.isfile(a.refs):
         ap.error("reference file not found: %s (give a .txt, .ris or .bib path, or '-' with --query)" % a.refs)
-    if a.refs == "-" and not a.query:
-        ap.error("'-' needs --query")
+    if a.refs == "-" and not (a.query or a.origin):
+        ap.error("'-' needs --query or --origin")
     os.makedirs(a.out, exist_ok=True)
     global CACHE
     CACHE = os.path.join(a.out, ".cache")

@@ -191,6 +191,10 @@ const nodes = NET.nodes.map(n => ({...n, x:n.x3, y:n.y3, z:n.z3}));
 const deg = {}; NET.edges.forEach(e => { deg[e.source] = (deg[e.source]||0) + 1; deg[e.target] = (deg[e.target]||0) + 1; });
 nodes.forEach(n => { if (!deg[n.id]) { n.fx = n.x; n.fy = n.y; n.fz = n.z; n.isolated = true; } });
 const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+if (NET.meta.origin) ROLE_NAME.seed = "Giống bài gốc";
+// origin mode: the shortest path to the origin in similarity space (as Connected Papers highlights it)
+const pathOf = f => f && f.path_to_origin || [];
+const pathPairs = f => { const p = pathOf(f), s = new Set(); for (let i = 0; i + 1 < p.length; i++) { s.add(p[i] + "|" + p[i+1]); s.add(p[i+1] + "|" + p[i]); } return s; };
 const links = NET.edges.map(e => ({...e}));
 const nbr = {}; nodes.forEach(n => nbr[n.id] = new Set());
 links.forEach(l => { nbr[l.source].add(l.target); nbr[l.target].add(l.source); });
@@ -210,7 +214,7 @@ function baseColor(n){
   if (S.color==="year") return n.year ? hexMix("#81759f","#f2e9d8",(n.year-y0)/Math.max(1,y1-y0)) : "#81759f";
   return CL[(n.cluster-1) % CL.length];
 }
-function focusSet(){ const f = S.sel || S.hover; if (!f) return null; const s = new Set([f.id]); nbr[f.id].forEach(x => s.add(x)); return s; }
+function focusSet(){ const f = S.sel || S.hover; if (!f) return null; const s = new Set([f.id]); nbr[f.id].forEach(x => s.add(x)); pathOf(f).forEach(x => s.add(x)); return s; }
 function nodeVisible(n){ return S.roles.has(n.role); }
 function nodeColor(n){
   const c = baseColor(n), f = focusSet();
@@ -220,7 +224,7 @@ function nodeColor(n){
 }
 function sizeVal(n){ const v = n[S.size]; const mx = Math.max(...nodes.map(x => x[S.size] || 0)) || 1; return 1 + 26 * Math.sqrt(Math.max(0, v || 0) / mx); }
 function linkVisible(l){ const a = byId[l.source.id||l.source], b = byId[l.target.id||l.target]; return S.edges.has(l.type) && nodeVisible(a) && nodeVisible(b); }
-function linkOn(l){ const f = focusSet(); const a=l.source.id||l.source, b=l.target.id||l.target; return !f || (f.has(a) && f.has(b) && ((S.sel||S.hover).id===a || (S.sel||S.hover).id===b)); }
+function linkOn(l){ const f = focusSet(); const a=l.source.id||l.source, b=l.target.id||l.target; return !f || (f.has(a) && f.has(b) && ((S.sel||S.hover).id===a || (S.sel||S.hover).id===b)) || pathPairs(S.sel||S.hover).has(a + "|" + b); }
 function linkColor(l){ const c = EDGE[l.type].color; return linkOn(l) ? c : hexMix(c, "#120f17", .88); }
 
 let G;
@@ -297,6 +301,7 @@ function detail(n){
   const pct = n.pct==null ? "" : `<div class="bar"><i style="width:${Math.max(2, n.pct)}%"></i></div>`;
   $("detail").innerHTML = `
     <span class="pill"><i style="background:${baseColor(n)}"></i>${ROLE_NAME[n.role]}${n.ref ? ", TL " + n.ref : ""}${n.role!=="seed" && n.suggest_score ? ", " + n.suggest_score + " tài liệu đầu vào" : ""}</span>
+    ${n.origin ? '<p class="by"><b>Bài gốc</b> của đồ thị</p>' : n.origin_score!=null ? `<p class="by">Giống bài gốc: điểm ${num(n.origin_score,3)}, ${n.origin_shared_refs} TL chung, ${n.origin_co_cited} lần được trích cùng${n.path_to_origin.length > 2 ? ". Đường gần nhất tới bài gốc qua " + n.path_to_origin.slice(1,-1).map(x => esc(shortName(byId[x]))).join(", ") : ""}</p>` : ""}
     ${n.retracted ? '<p class="warn">Bài đã bị thu hồi</p>' : ""}${n.concern ? '<p class="warn">Có expression of concern</p>' : ""}${n.corrected ? '<p class="warn">Có đính chính</p>' : ""}
     ${n.notices ? `<p class="by">Thông báo (Crossref): ${esc(n.notices)}</p>` : ""}
     <h3>${esc(n.title)}</h3>

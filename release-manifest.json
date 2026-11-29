@@ -1,7 +1,7 @@
 {
   "research-methods-kit": {
-    "version": "0.4.17",
-    "sha256": "ea0e9025470ada0b824f424f45f54d0f65a20d286d72b10d1950df753976437f"
+    "version": "0.4.18",
+    "sha256": "acd78421ab5c9fb3286f087de79267e18b1e6bdff9b99629ee2921ef355287a1"
   },
   "eng-product-kit": {
     "version": "0.7.13",

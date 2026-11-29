@@ -6,7 +6,6 @@ architecture-design-kit/pipeline-status-map
 eng-product-kit/repo-and-model-research
 eng-product-kit/sfia-growth-plan
 research-methods-kit/fulltext-retrieval
-research-methods-kit/literature-network-map
 research-methods-kit/research-quality-appraisal
 vn-research-design-kit/scientific-visual-design
 vn-research-design-kit/slide-template-adapter

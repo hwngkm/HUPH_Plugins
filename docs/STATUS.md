@@ -1,4 +1,4 @@
-# Tình trạng bộ plugin (cập nhật 28/11/2026)
+# Tình trạng bộ plugin (cập nhật 29/11/2026)
 
 Bản đầy đủ hơn nằm ở project claude.ai "Xây dựng plugin cá nhân" (claude/plugin-status.md). Phiên tự cải tiến hằng tuần ghi kết quả vào file này.
 
@@ -6,7 +6,7 @@ Bản đầy đủ hơn nằm ở project claude.ai "Xây dựng plugin cá nhâ
 
 | Plugin | Nguồn (src/) | Bản build (plugins/) |
 | vn-research-design-kit | 0.8.16 | 0.8.16 |
-| research-methods-kit | 0.4.17 | 0.4.17 |
+| research-methods-kit | 0.4.18 | 0.4.18 |
 | eng-product-kit | 0.7.13 | 0.7.13 |
 | eng-product-kit | 0.7.11 | 0.7.11 |
 | ai-leadership-governance-kit | 0.1.10 | 0.1.10 |
@@ -75,3 +75,4 @@ Version vn = kim với minor + 1, giữ patch.
 | 27/11/2026 | Học từ mattpocock/skills (MIT, commit 6f7f783): user-invoked skill, router, handoff, writing-for-agents, kiểm khoá trùng, đường dẫn chéo, cài Codex và Copilot qua marketplace |
 | 28/11/2026 | Eval hành vi S1 đến S9, 17 lượt agent (docs/evals/2026-11-28/RESULTS.md): bản mới đạt S1, S2, S3, S5, S6, S7, S8; S9 đạt một phần; S4 chưa thử được vì mạng chặn; không kịch bản nào lùi so với bản cũ. Cần kiểm lại trên Công báo việc Nghị định 392/2026/NĐ-CP sửa Nghị định 356/2025/NĐ-CP |
 | 28/11/2026 | tools/check_registry_age.py: build nhắc các dòng trong danh mục luật quá 90 ngày chưa tra lại (chỉ nhắc, không tự sửa, không chạy theo lịch) |
+| 29/11/2026 | Học từ Connected Papers (trang about, repo connectedpapers-js MIT, không chép code): literature-network-map thêm `--origin` dựng đồ thị quanh một bài gốc bằng ghép cặp thư mục cộng đồng trích dẫn, đường gần nhất tới bài gốc, origin_candidates.csv; test offline đầu tiên cho skill này; requirements thêm scipy; research-methods-kit 0.4.18 |
